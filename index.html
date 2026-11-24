@@ -251,10 +251,28 @@ body.ar #lang-btn{margin-left:0;margin-right:8px}
 .cp-t2{font-family:'Cinzel',serif;font-size:11px;color:#E8D8B8;letter-spacing:.18em;margin-top:3px;text-transform:uppercase}
 .cp-t3{font-size:10px;color:#D4C098;margin-top:4px;letter-spacing:.04em}
 
-/* Barre verte course — 1 seule ligne, num à gauche, prix à droite */
-.cp-course-hd{background:linear-gradient(90deg,#2D5016,#3E6B20);padding:8px 28px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;border-bottom:1px solid rgba(201,168,76,.3)}
-.cp-course-hd-num{font-family:'Cinzel',serif;font-size:13px;font-weight:700;color:#F5EDD8;letter-spacing:.08em;justify-self:start}
-.cp-course-hd-prix{font-family:'Cinzel',serif;font-size:15px;font-weight:700;color:#D4C098;letter-spacing:.1em;justify-self:center}
+/* Largeurs partagées : en-têtes de la barre verte ET colonnes des lignes (alignement garanti) */
+#cl-pv,#cl-pv-export{--w-corde:64px;--w-pds:84px;--w-temps:96px;--w-gap:104px}
+#cl-pv{container-type:inline-size}
+.cw-corde{width:var(--w-corde);min-width:var(--w-corde);flex:0 0 var(--w-corde)}
+.cw-pds{width:var(--w-pds);min-width:var(--w-pds);flex:0 0 var(--w-pds)}
+.cw-temps{width:var(--w-temps);min-width:var(--w-temps);flex:0 0 var(--w-temps)}
+.cw-gap{width:var(--w-gap);min-width:var(--w-gap);flex:0 0 var(--w-gap)}
+
+/* Barre verte course : titre à gauche, intitulés des colonnes à droite */
+.cp-course-hd{background:linear-gradient(90deg,#2D5016,#3E6B20);padding:0;padding-inline-start:28px;display:flex;align-items:stretch;border-bottom:1px solid rgba(201,168,76,.3);min-height:74px}
+.cp-course-hd-main{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:5px;padding-block:10px;padding-inline-end:12px}
+.cp-course-hd-top{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px}
+.cp-course-hd-num{font-family:'Cinzel',serif;font-size:12px;font-weight:700;color:#D4C098;letter-spacing:.14em}
+.cp-course-hd-line{display:flex;align-items:center;flex-wrap:wrap;gap:6px 14px}
+.cp-course-hd-prix{font-family:'Cinzel',serif;font-size:24px;font-weight:900;color:#FFF8E6;letter-spacing:.05em;line-height:1.15;text-shadow:0 1px 4px rgba(0,0,0,.35);overflow-wrap:anywhere}
+.cp-course-hd-dist{font-family:'Cinzel',serif;font-size:18px;font-weight:900;color:#2D5016;background:#E8C97A;padding:2px 12px;border-radius:14px;letter-spacing:.04em;white-space:nowrap;box-shadow:0 1px 4px rgba(0,0,0,.25)}
+.cp-course-hd-nat{appearance:none;display:inline-flex;align-items:center;gap:6px;background:rgba(232,201,122,.16);border:1px solid rgba(232,201,122,.55);color:#F5E6B8;padding:2px 10px;border-radius:12px;font-family:'Inter',sans-serif;font-size:11px;font-weight:700;letter-spacing:.04em;cursor:pointer;transition:background .15s}
+.cp-course-hd-nat:hover{background:rgba(232,201,122,.32)}
+.cp-course-hd-nat .cp-cp{font-size:11px;opacity:.85}
+.cp-cols-hd{display:flex;align-items:stretch;flex-shrink:0}
+.cp-ch{display:flex;align-items:center;justify-content:center;text-align:center;padding:0 4px;border-left:1px solid rgba(232,201,122,.35);background:rgba(0,0,0,.14);font-family:'Cinzel',serif;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#E8C97A}
+.cp-ch.cw-gap{border-left:2px solid #C9A84C}
 
 /* Titre section classement */
 .cp-section-hd{background:linear-gradient(135deg,#3D2B1F,#5A3E2B);padding:8px 16px;display:flex;align-items:center;gap:8px;border-bottom:2px solid #C9A84C}
@@ -269,8 +287,8 @@ body.ar #lang-btn{margin-left:0;margin-right:8px}
 .cl-row:hover{background:#fef4d8}
 
 /* Colonne médaille */
-.cl-rank-col{width:74px;min-width:74px;display:flex;align-items:center;justify-content:center;flex-direction:column;padding:10px 6px;border-right:3px solid #C9A84C;flex-shrink:0;background:linear-gradient(180deg,#fdf3d8,#f9edd0);gap:3px}
-.cl-medal{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Cinzel',serif;font-size:17px;font-weight:900;box-shadow:0 2px 6px rgba(0,0,0,.2)}
+.cl-rank-col{width:var(--w-rank,74px);min-width:var(--w-rank,74px);display:flex;align-items:center;justify-content:center;flex-direction:column;padding:10px 6px;border-right:3px solid #C9A84C;flex-shrink:0;background:linear-gradient(180deg,#fdf3d8,#f9edd0);gap:3px}
+.cl-medal{width:var(--medal,38px);height:var(--medal,38px);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Cinzel',serif;font-size:17px;font-weight:900;box-shadow:0 2px 6px rgba(0,0,0,.2)}
 .cl-medal-1{background:linear-gradient(135deg,#C9A84C,#E8C97A);color:#3D2B1F}
 .cl-medal-2{background:linear-gradient(135deg,#A8A8A8,#D0D0D0);color:#fff}
 .cl-medal-3{background:linear-gradient(135deg,#CD7F32,#E8A060);color:#fff}
@@ -278,9 +296,9 @@ body.ar #lang-btn{margin-left:0;margin-right:8px}
 .cl-rank-sup{font-family:'Cinzel',serif;font-size:10px;font-weight:600;color:#7A5A3A}
 
 /* Colonne casaque */
-.cl-cas-col{width:80px;min-width:80px;display:flex;align-items:center;justify-content:center;padding:8px 6px;border-right:1px solid #e8dfc8;flex-shrink:0}
-.cl-pv-cas{width:60px;height:60px;object-fit:contain;border-radius:4px;border:1px solid #d4c090;background:#fdf8f0}
-.cl-pv-cas-ph{width:60px;height:60px;background:#f5edd8;border:1.5px dashed #C9A84C;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:24px}
+.cl-cas-col{width:var(--w-cas,80px);min-width:var(--w-cas,80px);display:flex;align-items:center;justify-content:center;padding:8px 6px;border-right:1px solid #e8dfc8;flex-shrink:0}
+.cl-pv-cas{width:var(--cas-size,60px);height:var(--cas-size,60px);object-fit:contain;border-radius:4px;border:1px solid #d4c090;background:#fdf8f0}
+.cl-pv-cas-ph{width:var(--cas-size,60px);height:var(--cas-size,60px);background:#f5edd8;border:1.5px dashed #C9A84C;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:24px}
 
 /* Colonne infos cheval */
 .cl-info-col{flex:1;padding:10px 16px;display:flex;flex-direction:column;justify-content:center;gap:4px}
@@ -295,26 +313,77 @@ body.ar #lang-btn{margin-left:0;margin-right:8px}
 .cl-info-item-val.cl-owner{color:#1A0F08;font-weight:700}
 .cl-info-sep{color:#9A7A28;font-weight:700;margin:0 4px}
 
-/* Colonne poids */
-.cl-pds-col{width:84px;min-width:84px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:8px 6px;border-left:1px solid #e8dfc8;flex-shrink:0}
-.cl-pds-lbl{font-size:8px;color:#9A7A28;letter-spacing:.08em;text-transform:uppercase;font-weight:700}
+/* Colonnes de droite : Corde | Poids | Temps | Écart (intitulés dans la barre verte) */
+.cl-cols{display:flex;align-items:stretch;flex-shrink:0}
+.cl-c{display:flex;align-items:center;justify-content:center;padding:6px 4px;border-left:1px solid #e8dfc8;text-align:center}
+.cl-c.cw-gap{border-left:2px solid #C9A84C;background:#fdf8e8}
+.cl-corde-chip{width:30px;height:30px;border-radius:6px;background:#7FAE4F;color:#fff;font-family:'Cinzel',serif;font-size:14px;font-weight:900;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 1px 3px rgba(0,0,0,.2)}
 .cl-pds-val{font-family:'Cinzel',serif;font-size:15px;font-weight:900;color:#1A0F08;white-space:nowrap}
 .cl-pds-val small{font-family:'Inter',sans-serif;font-size:9px;font-weight:600;color:#7A5A3A;margin-left:2px}
-@media (max-width:600px){
-  .cl-pds-col{width:58px;min-width:58px;padding:6px 3px}
-  .cl-pds-val{font-size:12px}
-  .cl-pds-val small{display:block;margin:0;font-size:8px}
+.cl-temps-val{font-family:'Cinzel',serif;font-size:14px;font-weight:800;color:#1A0F08;white-space:nowrap;direction:ltr;unicode-bidi:isolate}
+.cl-gap-val{font-size:15px;color:#2D5016;font-weight:800;font-style:italic;text-align:center;unicode-bidi:plaintext}
+.cl-empty{color:#b9a98a;font-weight:600;font-style:normal}
+
+/* Adaptation à la largeur de l'aperçu (et pas seulement de l'écran) */
+@container (max-width:760px){
+  .cp-course-hd,.cl-row{--w-corde:46px;--w-pds:62px;--w-temps:76px;--w-gap:72px;--w-rank:56px;--w-cas:58px;--cas-size:46px;--medal:32px}
+  .cp-course-hd{padding-inline-start:16px}
+  .cp-course-hd-prix{font-size:20px}
+  .cp-course-hd-dist{font-size:16px}
+  .cp-ch{font-size:9px;letter-spacing:.04em}
+  .cl-info-col{padding:8px 10px}
+  .cl-info-name{font-size:14px}
+  .cl-corde-chip{width:26px;height:26px;font-size:12px}
+  .cl-pds-val{font-size:13px}.cl-temps-val{font-size:12px}.cl-gap-val{font-size:13px}
+}
+@container (max-width:520px){
+  .cp-course-hd,.cl-row{--w-corde:36px;--w-pds:48px;--w-temps:58px;--w-gap:56px;--w-rank:42px;--w-cas:46px;--cas-size:38px;--medal:28px}
+  .cp-course-hd{padding-inline-start:12px}
+  .cp-course-hd-prix{font-size:17px}
+  .cp-course-hd-dist{font-size:14px;padding:1px 9px}
+  .cp-ch{font-size:8px;letter-spacing:0}
+  .cl-info-name{font-size:13px}
+  .cl-corde-chip{width:22px;height:22px;font-size:11px;border-radius:5px}
+  .cl-pds-val{font-size:11px}.cl-pds-val small{display:block;margin:0;font-size:8px}
+  .cl-temps-val{font-size:10px}.cl-gap-val{font-size:11px}
+  .cl-rank-sup{display:none}
+}
+@supports not (container-type:inline-size){
+  @media (max-width:560px){
+    .cp-course-hd,.cl-row{--w-corde:36px;--w-pds:48px;--w-temps:58px;--w-gap:56px;--w-rank:42px;--w-cas:46px;--cas-size:38px;--medal:28px}
+    .cp-course-hd{padding-inline-start:12px}
+    .cp-course-hd-prix{font-size:17px}
+    .cp-course-hd-dist{font-size:14px}
+    .cp-ch{font-size:8px;letter-spacing:0}
+    .cl-pds-val{font-size:11px}.cl-temps-val{font-size:10px}.cl-gap-val{font-size:11px}
+    .cl-corde-chip{width:22px;height:22px;font-size:11px}
+  }
 }
 
-/* Colonne écart */
-.cl-gap-col{width:116px;min-width:116px;display:flex;align-items:center;justify-content:center;padding:8px 12px;border-left:2px solid #C9A84C;flex-shrink:0;background:#fdf8e8}
-.cl-gap-val{font-size:15px;color:#2D5016;font-weight:800;font-style:italic;text-align:center}
+/* Page 2 : titre de course agrandi + nature */
+.p2-ct{max-width:800px;margin:0 auto 12px;display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px}
+.p2-ct-num{font-family:'Cinzel',serif;font-size:11px;color:var(--txt-mu);letter-spacing:.12em}
+.p2-ct-prix{font-family:'Cinzel',serif;font-size:20px;font-weight:900;color:var(--or-l);letter-spacing:.05em}
+.p2-ct-dist{font-family:'Cinzel',serif;font-size:15px;font-weight:900;color:var(--brun);background:linear-gradient(135deg,var(--or),var(--cuivre));padding:2px 12px;border-radius:14px;white-space:nowrap}
+.nat-row{max-width:800px;margin:0 auto 14px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:var(--surf2);border:1px solid var(--bdr);border-radius:var(--r);padding:8px 10px}
+.nat-row label{font-size:10px;color:var(--txt-mu);font-weight:500;letter-spacing:.03em}
+.nat-row .fi{flex:1 1 160px;width:auto;min-width:0}
+.temps-in{width:92px}
+.cl-item{flex-wrap:wrap;row-gap:6px}
 
 /* Non-partants block */
 .cp-np{background:rgba(155,28,28,.08);border:1.5px solid rgba(155,28,28,.6);border-radius:4px;padding:10px 18px;margin:14px 18px 4px}
 .cp-np-t{font-family:'Cinzel',serif;font-size:12px;color:#9B1C1C;letter-spacing:.1em;margin-bottom:6px;font-weight:900}
 .cp-np-tags{display:flex;flex-wrap:wrap;gap:5px}
 .np-tag{background:#9B1C1C;color:#fff;padding:3px 10px;border-radius:12px;font-size:10px;font-family:'Cinzel',serif;font-weight:700;border:1px solid #7A1414}
+
+/* Page 2 sur petits écrans : barre latérale au-dessus du classement */
+@media (max-width:820px){
+  #p2-layout{flex-direction:column;overflow-y:auto}
+  #p2-sb{width:100%;min-width:0;flex-shrink:0;overflow:visible;border-right:none;border-bottom:1px solid var(--bdr)}
+  #p2-main{flex:none;overflow:visible;padding:12px}
+  .nat-row .fi{flex-basis:100%}
+}
 
 /* Toast */
 .toast{position:fixed;bottom:22px;right:22px;background:linear-gradient(135deg,var(--or),var(--cuivre));color:var(--brun);padding:10px 18px;border-radius:var(--r);font-family:'Cinzel',serif;font-size:11px;letter-spacing:.05em;z-index:9999;transform:translateY(70px);opacity:0;transition:all .3s;box-shadow:0 4px 16px rgba(201,168,76,.4)}
@@ -389,6 +458,13 @@ body.ar #lang-btn{margin-left:0;margin-right:8px}
         <div class="fg"><label class="fl" data-i18n="lDate">Date</label><input class="fi" id="f-date" value="DIMANCHE 10 MAI 2026" oninput="upPV()"></div>
         <div class="fg"><label class="fl" data-i18n="lJournee">Journée</label><input class="fi" id="f-journee" value="25ème Journée" oninput="upPV()"></div>
         <div class="fg"><label class="fl" data-i18n="lCond">Conditions</label><input class="fi" id="f-cond" value="" oninput="upPV()"></div>
+        <div class="fg"><label class="fl" data-i18n="lNature">Nature de la course</label>
+          <div style="display:flex;gap:6px">
+            <input class="fi" id="f-nature" list="nature-list" placeholder="Condition A, Groupe 2…" oninput="if(AC[AI])AC[AI].nature=this.value">
+            <button type="button" class="btn btn-out btn-sm" onclick="copyNatureP1()" title="Copier">📋</button>
+          </div>
+          <datalist id="nature-list"><option value="Condition A"><option value="Condition B"><option value="Condition C"><option value="Groupe 1"><option value="Groupe 2"><option value="Groupe 3"></datalist>
+        </div>
       </div>
 
       <div class="sec">
@@ -552,6 +628,7 @@ const I18N = {
     rankSuf1:'ER', rankSufN:'ÈME',
     cheval:'CHEVAL', proprio:'PROPRIÉTAIRE', eleveur:'ÉLEVEUR',
     jockey:'JOCKEY', entraineur:'ENTRAÎNEUR', ecart:'Écart',
+    lNature:'Nature de la course', copier:'Copier', hCorde:'Corde', hPds:'Poids', hTemps:'Temps', hEcart:'Écart', temps:'Temps',
     statut:'Statut', partant:'Partant', nonPartant:'Non Partant',
     p2notice:'<strong>Importez le PDF</strong> ou utilisez les données de la Page 1.',
     aucunDonnee:'Aucune donnée',
@@ -615,6 +692,7 @@ const I18N = {
     kg:'كغ',
     cheval:'الحصان', proprio:'المالك', eleveur:'المربي',
     jockey:'الفارس', entraineur:'المدرب', ecart:'الفارق',
+    lNature:'نوع السباق', copier:'نسخ', hCorde:'الحبل', hPds:'الوزن', hTemps:'الزمن', hEcart:'الفارق', temps:'الزمن',
     statut:'الحالة', partant:'مشارك', nonPartant:'غير مشارك',
     p2notice:'<strong>استورد ملف PDF</strong> أو استخدم بيانات الصفحة 1.',
     aucunDonnee:'لا توجد بيانات',
@@ -712,8 +790,11 @@ function arJournee(s){
 }
 const AR_S={M:'ذ',F:'أ'};
 const AR_RB={B:'كميت',AL:'أشقر',GR:'أشهب','G.R.':'أشهب','B.B.':'كميت داكن',BB:'كميت داكن',NO:'أدهم',N:'أدهم'};
+// Noms propres : restent en français même en mode arabe (isolés pour éviter l'inversion bidi)
+const KEEP_FR=['nom','prop','elev','entr','jok','orig'];
 function X(h,f){
   if(LANG!=='ar')return h[f]||'';
+  if(KEEP_FR.includes(f))return h[f]?'\u2066'+h[f]+'\u2069':'';
   if(h._ar&&h._ar[f]!==undefined)return h._ar[f];
   const v=h[f];if(!v)return '';
   if(f==='s')return AR_S[String(v).toUpperCase()]||arText(v);
@@ -728,7 +809,7 @@ const fixTitle=v=>/^\s*SOCI[EÉ]T[EÉ] DES COURSES\s*$/i.test(String(v||''))?'SO
 function p2Opt(c,i){return LANG==='ar'?`${i+1} — جائزة ${arText(c.prix||c.num)}`:(i+1)+'e — PRIX '+(c.prix||c.num)}
 function toastAr(m){
   if(LANG!=='ar')return m;
-  const R=[[/(\d+) courses importées depuis PDF officiel/,'✅ تم استيراد $1 سباقات من البرنامج الرسمي'],[/(\d+) courses importées/,'✅ تم استيراد $1 سباقات'],
+  const R=[[/✅ Nature copiée/,'✅ تم نسخ نوع السباق'],[/Aucune nature à copier/,'⚠️ لا يوجد نوع للنسخ'],[/Copie impossible/,'⚠️ تعذّر النسخ'],[/(\d+) courses importées depuis PDF officiel/,'✅ تم استيراد $1 سباقات من البرنامج الرسمي'],[/(\d+) courses importées/,'✅ تم استيراد $1 سباقات'],
    [/(\d+) courses restaurées depuis le PDF/,'✅ تمت استعادة $1 سباقات من PDF'],[/(\d+) courses extraites du PDF/,'✅ تم استخراج $1 سباقات من PDF'],
    [/Programme 10 mai 2026 — 7 courses/,'✅ برنامج 10 ماي 2026 — 7 سباقات'],[/Aucune course trouvée dans ce PDF officiel/,'⚠️ لم يتم العثور على سباقات في هذا الملف'],
    [/Données non trouvées dans ce PDF[\s\S]*/,'⚠️ لم يتم العثور على بيانات في هذا الملف'],[/Données Page 1 chargées/,'✅ تم تحميل بيانات الصفحة 1'],
@@ -1053,6 +1134,7 @@ function saveFormToAC(){
   c.dist=document.getElementById('f-dist').value||'';
   c.alloc=document.getElementById('f-alloc').value||'';
   c.cond=document.getElementById('f-cond').value||'';
+  c.nature=(document.getElementById('f-nature')||{}).value||'';
 }
 
 function setupCourses(){
@@ -1077,7 +1159,9 @@ function loadAC(){
   document.getElementById('f-prix').value='PRIX '+(c.prix||'');
   document.getElementById('f-dist').value=c.dist||'';
   document.getElementById('f-alloc').value=c.alloc||'';
+  if(c.nature===undefined)c.nature=detectNature(c);
   document.getElementById('f-cond').value=c.cond||'';
+  document.getElementById('f-nature').value=c.nature||'';
   renderEd(); upPV();
 }
 
@@ -1138,7 +1222,7 @@ function togCard(i){const c=document.getElementById('hc'+i);c.classList.toggle('
 function e(s){return(s||'').replace(/"/g,'&quot;').replace(/</g,'&lt;')}
 function sH(i,f,v){
   const h=AC[AI].chevaux[i];
-  if(LANG==='ar'&&['nom','prop','elev','entr','jok','orig','s','rb'].includes(f)){(h._ar=h._ar||{})[f]=v}
+  if(LANG==='ar'&&['s','rb'].includes(f)){(h._ar=h._ar||{})[f]=v}
   else h[f]=v;
   upPV();
 }
@@ -1317,7 +1401,7 @@ function addWM(canvas){
 // EXPORT PDF — JSON stored as invisible white text layer
 // The key fix: split b64 into short chunks to avoid PDF renderer joining/breaking characters
 // ═══════════════════════
-function mkPayload(){return{courses:AC,meta:{title:document.getElementById('f-title').value,hippo:document.getElementById('f-hippo').value,journee:document.getElementById('f-journee').value,date:document.getElementById('f-date').value},logo:LOGO}}
+function mkPayload(){saveFormToAC();return{courses:AC,meta:{title:document.getElementById('f-title').value,hippo:document.getElementById('f-hippo').value,journee:document.getElementById('f-journee').value,date:document.getElementById('f-date').value},logo:LOGO}}
 
 // Draw watermark on canvas after html2canvas capture (data:URL safe, bypasses DOM image issues)
 function applyLogoCanvas(canvas){
@@ -1442,6 +1526,7 @@ function p2Loaded(payload){
 
 function useP1(){
   if(!AC.length){toast('⚠️ Aucune donnée en Page 1');return}
+  saveFormToAC();
   P2C=JSON.parse(JSON.stringify(AC));setupP2();toast('✅ Données Page 1 chargées');
 }
 
@@ -1456,7 +1541,8 @@ function setupP2(){
 function loadP2C(){
   P2I=parseInt(document.getElementById('p2sel').value||0);
   const c=P2C[P2I];if(!c)return;
-  c.chevaux.forEach((h,i)=>{if(!h._st)h._st='ok';if(h._rk===undefined)h._rk=i;if(!h._gap)h._gap=''});
+  if(c.nature===undefined)c.nature=detectNature(c);
+  c.chevaux.forEach((h,i)=>{if(!h._st)h._st='ok';if(h._rk===undefined)h._rk=i;if(!h._gap)h._gap='';if(!h._temps)h._temps=''});
   const pt=c.chevaux.filter(h=>h._st!=='np').sort((a,b)=>a._rk-b._rk);
   const np=c.chevaux.filter(h=>h._st==='np');
   document.getElementById('p2sum').innerHTML=`<div style="margin-bottom:4px">Total : <strong style="color:var(--or)">${c.chevaux.length}</strong></div><div style="margin-bottom:4px">${t('partant')} : <strong style="color:var(--ok)">${pt.length}</strong></div><div>${t('nonPartant')} : <strong style="color:var(--danger)">${np.length}</strong></div>`;
@@ -1468,7 +1554,8 @@ function loadP2C(){
 // ═══════════════════════
 function renderCl(c,pt,np){
   const w=document.getElementById('p2wrap');
-  w.innerHTML=`<div style="font-family:Cinzel,serif;font-size:11px;color:var(--or);letter-spacing:.1em;margin-bottom:14px;max-width:800px;margin-left:auto;margin-right:auto">${t('courseNum')}${c.num} — ${t('prixPrefix')} ${XP(c.prix)} — ${c.dist}${t('distM')}</div>`;
+  w.innerHTML=`<div class="p2-ct"><span class="p2-ct-num">${t('courseNum')}${c.num}</span><span class="p2-ct-prix">${t('prixPrefix')} ${XP(c.prix)}</span>${c.dist?`<span class="p2-ct-dist">${c.dist} ${t('distM')}</span>`:''}</div>
+  <div class="nat-row"><label for="p2-nature">${t('lNature')}</label><input class="fi" id="p2-nature" list="nature-list" placeholder="Condition A, Groupe 2…" value="${escH(natureOf(c))}" oninput="updNature(this.value)"><button type="button" class="btn btn-out btn-sm" onclick="copyNatureP2()">📋 ${t('copier')}</button></div>`;
   const list=document.createElement('ul');list.className='cl-list';list.id='cll';
   pt.forEach((h,i)=>list.appendChild(mkClItem(h,i+1,c)));
   w.appendChild(list);
@@ -1494,8 +1581,9 @@ function mkClItem(h,rank,c){
   const cas=h.cas?`<img src="${h.cas}" class="cl-cas">`:`<div class="cl-cas-ph">🎽</div>`;
   li.innerHTML=`<span class="cl-hdl">⠿</span>
     <div class="rk ${rk}">${rank}</div>${cas}
-    <div style="flex:1"><div class="cl-name">${X(h,'nom')}</div><div class="cl-sub">${X(h,'prop')} · ${X(h,'jok')}</div></div>
-    <input class="gap-in" placeholder="${rank===1?t('ecart'):t('ecart')}" value="${h._gap||''}" oninput="updGap(${h.num},this.value)">
+    <div style="flex:1 1 150px;min-width:0"><div class="cl-name">${X(h,'nom')}</div><div class="cl-sub">${X(h,'prop')} · ${X(h,'jok')}</div></div>
+    <input class="gap-in temps-in" placeholder="${t('temps')}" value="${escH(h._temps||'')}" oninput="updTemps(${h.num},this.value)">
+    <input class="gap-in" placeholder="${t('ecart')}" value="${escH(h._gap||'')}" oninput="updGap(${h.num},this.value)">
     <select class="st-sel" onchange="chSt(${h.num},this.value)">
       <option value="ok" selected>${t('partant')}</option><option value="np">🚫 ${t('nonPartant')}</option>
     </select>`;
@@ -1512,7 +1600,86 @@ function rebRanks(c){
   [...list.querySelectorAll('.cl-item')].forEach((el,i)=>{const h=c.chevaux.find(x=>x.num==el.dataset.hn);if(h)h._rk=i});
 }
 function updGap(num,val){const c=P2C[P2I];const h=c.chevaux.find(x=>x.num==num);if(h){h._gap=val;const pt=c.chevaux.filter(x=>x._st!=='np').sort((a,b)=>a._rk-b._rk);const np=c.chevaux.filter(x=>x._st==='np');renderClPV(c,pt,np)}}
+function rePV(){const c=P2C[P2I];if(!c)return;const pt=c.chevaux.filter(x=>x._st!=='np').sort((a,b)=>a._rk-b._rk);const np=c.chevaux.filter(x=>x._st==='np');renderClPV(c,pt,np)}
+function updTemps(num,val){const c=P2C[P2I];const h=c.chevaux.find(x=>x.num==num);if(h){h._temps=val;rePV()}}
+function updNature(val){const c=P2C[P2I];if(c){c.nature=val;rePV()}}
 function chSt(num,st){const c=P2C[P2I];const h=c.chevaux.find(x=>x.num==num);if(h)h._st=st;loadP2C()}
+
+// ── Nature de la course (« Condition A », « Groupe 2 »…) ──
+const escH=v=>String(v==null?'':v).replace(/[&<>"]/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));
+function detectNature(c){
+  const src=((c&&c.cond)||'')+' '+((c&&c.prix)||'');
+  let m=src.match(/\bgroupe\s+(\d|I{1,3}|IV)\b/i);
+  if(m)return 'Groupe '+m[1].toUpperCase();
+  m=src.match(/\bconditions?\s+([A-Z])\b/);
+  if(m)return 'Condition '+m[1];
+  return '';
+}
+const natureOf=c=>c?String(c.nature||c.groupe||'').trim():'';
+const AR_NAT=[[/^Groupes?\s*(\d+|I{1,3}|IV)$/i,'مجموعة '],[/^Conditions?\s*([A-Za-z0-9]+)$/i,'شرط ']];
+function XN(v){
+  v=String(v||'').trim();if(LANG!=='ar'||!v)return v;
+  for(const [re,pre] of AR_NAT){const m=v.match(re);if(m)return pre+m[1].toUpperCase()}
+  return arText(v);
+}
+function copyText(txt){
+  if(!txt){toast('⚠️ Aucune nature à copier');return}
+  const ok=()=>toast('✅ Nature copiée : '+txt);
+  const fb=()=>{try{
+    const ta=document.createElement('textarea');ta.value=txt;ta.setAttribute('readonly','');
+    ta.style.cssText='position:fixed;left:-9999px;top:0;opacity:0';
+    document.body.appendChild(ta);ta.select();
+    const r=document.execCommand('copy');document.body.removeChild(ta);
+    r?ok():toast('⚠️ Copie impossible');
+  }catch(e){toast('⚠️ Copie impossible')}};
+  if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(txt).then(ok,fb);else fb();
+}
+function copyNatureP1(){copyText(XN((document.getElementById('f-nature').value||'').trim()))}
+function copyNatureP2(){copyText(XN(natureOf(P2C[P2I])))}
+
+// ── Barre verte : titre agrandi (prix + distance) + intitulés des colonnes ──
+const CLW={corde:64,pds:84,temps:96,gap:104};
+function buildCourseHd(c){
+  const nat=XN(natureOf(c));
+  const chip=nat?`<button type="button" class="cp-course-hd-nat" onclick="copyNatureP2()" title="${t('copier')}"><span>${escH(nat)}</span><span class="cp-cp">📋</span></button>`:'';
+  return `<div class="cp-course-hd">
+      <div class="cp-course-hd-main">
+        <div class="cp-course-hd-top"><span class="cp-course-hd-num">${t('courseNum')}${c.num}</span>${chip}</div>
+        <div class="cp-course-hd-line"><span class="cp-course-hd-prix">${t('prixPrefix')} ${XP(c.prix)}</span>${c.dist?`<span class="cp-course-hd-dist">${c.dist} ${t('distM')}</span>`:''}</div>
+      </div>
+      <div class="cp-cols-hd">
+        <div class="cp-ch cw-corde">${t('hCorde')}</div><div class="cp-ch cw-pds">${t('hPds')}</div><div class="cp-ch cw-temps">${t('hTemps')}</div><div class="cp-ch cw-gap">${t('hEcart')}</div>
+      </div>
+    </div>`;
+}
+function buildCourseHdExport(c){
+  const nat=XN(natureOf(c));
+  const chip=nat?`<span style="display:inline-flex;align-items:center;background:rgba(232,201,122,.16);border:1px solid rgba(232,201,122,.55);color:#F5E6B8;padding:2px 10px;border-radius:12px;font-family:Inter,sans-serif;font-size:11px;font-weight:700;letter-spacing:.04em">${escH(nat)}</span>`:'';
+  const ch='display:flex;align-items:center;justify-content:center;text-align:center;padding:0 4px;box-sizing:border-box;background:rgba(0,0,0,.14);font-family:Cinzel,serif;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#E8C97A;';
+  const cell=(w,l,b)=>`<div style="${ch}width:${w}px;min-width:${w}px;border-left:${b||'1px solid rgba(232,201,122,.35)'}">${l}</div>`;
+  return `<div style="background:linear-gradient(90deg,#2D5016,#3E6B20);padding:0;padding-inline:28px 15.5px;display:flex;align-items:stretch;border-bottom:1px solid rgba(201,168,76,.3);min-height:74px">
+      <div style="flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:5px;padding-block:10px;padding-inline-end:12px">
+        <div style="display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px"><span style="font-family:Cinzel,serif;font-size:12px;font-weight:700;color:#D4C098;letter-spacing:.14em">${t('courseNum')}${c.num}</span>${chip}</div>
+        <div style="display:flex;align-items:center;flex-wrap:wrap;gap:6px 14px"><span style="font-family:Cinzel,serif;font-size:24px;font-weight:900;color:#FFF8E6;letter-spacing:.05em;line-height:1.15;text-shadow:0 1px 4px rgba(0,0,0,.35)">${t('prixPrefix')} ${XP(c.prix)}</span>${c.dist?`<span style="font-family:Cinzel,serif;font-size:18px;font-weight:900;color:#2D5016;background:#E8C97A;padding:2px 12px;border-radius:14px;letter-spacing:.04em;white-space:nowrap">${c.dist} ${t('distM')}</span>`:''}</div>
+      </div>
+      <div style="display:flex;align-items:stretch;flex-shrink:0">${cell(CLW.corde,t('hCorde'))}${cell(CLW.pds,t('hPds'))}${cell(CLW.temps,t('hTemps'))}${cell(CLW.gap,t('hEcart'),'2px solid #C9A84C')}</div>
+    </div>`;
+}
+// Cellules de colonnes (export PNG/PDF, styles en ligne)
+function exportCols(h){
+  const base='display:flex;align-items:center;justify-content:center;text-align:center;padding:6px 4px;box-sizing:border-box;';
+  const dash='<span style="color:#b9a98a;font-weight:600">—</span>';
+  const hasCorde=h.corde!==undefined&&h.corde!==null&&h.corde!=='';
+  const corde=hasCorde?`<span style="width:30px;height:30px;border-radius:6px;background:#7FAE4F;color:#fff;font-family:Cinzel,serif;font-size:14px;font-weight:900;display:inline-flex;align-items:center;justify-content:center">${escH(h.corde)}</span>`:dash;
+  const temps=h._temps?`<span style="font-family:Cinzel,serif;font-size:14px;font-weight:800;color:#1A0F08;white-space:nowrap;direction:ltr;unicode-bidi:isolate">${escH(h._temps)}</span>`:dash;
+  const gap=h._gap?`<span style="font-size:15px;color:#2D5016;font-weight:800;font-style:italic;unicode-bidi:plaintext">${escH(h._gap)}</span>`:dash;
+  return `<div style="display:flex;align-items:stretch;flex-shrink:0">
+        <div style="${base}width:${CLW.corde}px;min-width:${CLW.corde}px;border-left:1px solid #e8dfc8">${corde}</div>
+        <div style="${base}width:${CLW.pds}px;min-width:${CLW.pds}px;border-left:1px solid #e8dfc8"><span style="font-family:Cinzel,serif;font-size:15px;font-weight:900;color:#1A0F08;white-space:nowrap">${pdsHtml(h)}</span></div>
+        <div style="${base}width:${CLW.temps}px;min-width:${CLW.temps}px;border-left:1px solid #e8dfc8">${temps}</div>
+        <div style="${base}width:${CLW.gap}px;min-width:${CLW.gap}px;border-left:2px solid #C9A84C;background:#fdf8e8">${gap}</div>
+      </div>`;
+}
 
 const pdsHtml=h=>(h.pds!==undefined&&h.pds!==null&&h.pds!=='')?`${h.pds}<small>${t('kg')}</small>`:'—';
 function buildClRows(pt, allRows){
@@ -1523,6 +1690,8 @@ function buildClRows(pt, allRows){
   pt.forEach((h,i)=>{
     const cas=h.cas?`<img class="cl-pv-cas" src="${h.cas}">`:`<div class="cl-pv-cas-ph">🎽</div>`;
     const gapTxt=h._gap||'';
+    const dash='<span class="cl-empty">—</span>';
+    const hasCorde=h.corde!==undefined&&h.corde!==null&&h.corde!=='';
     const origPart = h.orig ? ` <span class="cl-info-orig">( ${X(h,'orig')} )</span>` : '';
     const propPart = h.prop ? `<span class="cl-info-item-lbl">${t('proprio')} :</span><span class="cl-info-item-val cl-owner">${X(h,'prop')}</span>` : '';
     const elevPart = h.elev ? `<span class="cl-info-sep">/</span><span class="cl-info-item-lbl">${t('eleveur')} :</span><span class="cl-info-item-val">${X(h,'elev')}</span>` : '';
@@ -1543,8 +1712,12 @@ function buildClRows(pt, allRows){
         <div class="cl-info-line1">${propPart}${elevPart}</div>
         <div class="cl-info-line2">${jokPart}${entrPart}</div>
       </div>
-      <div class="cl-pds-col"><span class="cl-pds-lbl">${t('cPds')}</span><span class="cl-pds-val">${pdsHtml(h)}</span></div>
-      ${gapTxt?`<div class="cl-gap-col"><span class="cl-gap-val">${gapTxt}</span></div>`:''}
+      <div class="cl-cols">
+        <div class="cl-c cw-corde">${hasCorde?`<span class="cl-corde-chip">${escH(h.corde)}</span>`:dash}</div>
+        <div class="cl-c cw-pds"><span class="cl-pds-val">${pdsHtml(h)}</span></div>
+        <div class="cl-c cw-temps">${h._temps?`<span class="cl-temps-val">${escH(h._temps)}</span>`:dash}</div>
+        <div class="cl-c cw-gap">${gapTxt?`<span class="cl-gap-val">${escH(gapTxt)}</span>`:dash}</div>
+      </div>
     </div>`;
   });
   return rows;
@@ -1573,10 +1746,7 @@ function renderClPV(c,pt,np){
       </div>
       ${logoHtml}
     </div>
-    <div class="cp-course-hd">
-      <span class="cp-course-hd-num">${t('courseNum')}${c.num} &nbsp;·&nbsp; ${c.dist} ${t('distM')}</span>
-      <span class="cp-course-hd-prix">${t('prixPrefix')} ${XP(c.prix)}${c.groupe?' ('+c.groupe+')':''}</span>
-    </div>
+    ${buildCourseHd(c)}
     <div class="cp-body">
       <div class="cp-section-hd"><span>🏆 ${t('clOfficiel')}</span></div>
       <div>${rows}</div>
@@ -1626,8 +1796,7 @@ function buildExportPreview(c,pt,np){
         <div style="display:flex;align-items:baseline;flex-wrap:wrap;gap:2px;line-height:1.6">${propLine}${elevLine}</div>
         <div style="display:flex;align-items:baseline;flex-wrap:wrap;gap:2px;line-height:1.6">${jokLine}${entrLine}</div>
       </div>
-      <div style="width:84px;min-width:84px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:8px 6px;border-left:1px solid #e8dfc8"><span style="font-size:8px;color:#9A7A28;letter-spacing:.08em;text-transform:uppercase;font-weight:700">${t('cPds')}</span><span style="font-family:Cinzel,serif;font-size:15px;font-weight:900;color:#1A0F08;white-space:nowrap">${pdsHtml(h)}</span></div>
-      ${gapTxt?`<div style="width:110px;min-width:110px;display:flex;align-items:center;justify-content:center;padding:8px 12px;border-left:2px solid #C9A84C;background:#fdf8e8"><span style="font-size:15px;color:#2D5016;font-weight:800;font-style:italic">${gapTxt}</span></div>`:''}
+      ${exportCols(h)}
     </div>`;
   });
 
@@ -1658,10 +1827,7 @@ function buildExportPreview(c,pt,np){
       </div>
       ${logoHtml}
     </div>
-    <div style="background:linear-gradient(90deg,#2D5016,#3E6B20);padding:8px 28px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;border-bottom:1px solid rgba(201,168,76,.3)">
-      <span style="font-family:Cinzel,serif;font-size:13px;font-weight:700;color:#F5EDD8;letter-spacing:.08em;justify-self:start">${t('courseNum')}${c.num} &nbsp;·&nbsp; ${c.dist} ${t('distM')}</span>
-      <span style="font-family:Cinzel,serif;font-size:15px;font-weight:700;color:#D4C098;letter-spacing:.1em;justify-self:center">${t('prixPrefix')} ${XP(c.prix)}${c.groupe?' ('+c.groupe+')':''}</span>
-    </div>
+    ${buildCourseHdExport(c)}
     <div style="background:#ffffff;border:1.5px solid #C9A84C;border-radius:4px;margin:14px 14px 0;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.08)">
       <div style="background:linear-gradient(135deg,#3D2B1F,#5A3E2B);padding:7px 14px;display:flex;align-items:center;gap:10px;border-bottom:2px solid #C9A84C">
         <span style="font-family:Cinzel,serif;font-size:10px;color:#E8C97A;letter-spacing:.12em;font-weight:700">🏆 ${t('clOfficiel')}</span>
