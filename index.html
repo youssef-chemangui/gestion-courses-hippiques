@@ -177,21 +177,22 @@ body.ar #lang-btn{margin-left:0;margin-right:8px}
 
 /* TABLE — colonnes : Casaque | N° | Cheval | Propriétaire | Éleveur | Corde | Jockey | Pds | S | RB | Âge | Origines | Entr. | Perf */
 .ht{width:100%;border-collapse:collapse;font-size:11px;background:white}
-.ht th{background:var(--brun);color:var(--beige);padding:5px 5px;text-align:left;font-family:'Cinzel',serif;font-size:8px;letter-spacing:.07em;white-space:nowrap;font-weight:700}
+.ht th{background:var(--brun);color:var(--beige);padding:7px 2px;text-align:left;font-family:'Cinzel',serif;font-size:10px;letter-spacing:.02em;white-space:nowrap;font-weight:700}
 .ht th.c{text-align:center}
-.ht td{padding:5px 5px;border-bottom:1px solid #ede4d0;vertical-align:middle;color:#2a1a0a}
+.ht td{padding:5px 2px;border-bottom:1px solid #ede4d0;vertical-align:middle;color:#1A0F08;font-weight:700}
 .ht td.c{text-align:center}
 .ht tr:nth-child(even) td{background:#fdf8f0}
 .ht tr:hover td{background:#fef4d8}
 .hcas{width:36px;height:36px;object-fit:contain;border-radius:0;cursor:pointer;border:none;background:transparent}
 .hcas-ph{width:36px;height:36px;background:transparent;border:none;border-radius:0;display:flex;align-items:center;justify-content:center;font-size:16px;cursor:pointer}
 .hnum-bd{width:20px;height:20px;border-radius:50%;background:var(--brun);color:var(--beige);font-family:'Cinzel',serif;font-size:9px;font-weight:700;display:inline-flex;align-items:center;justify-content:center}
-.corde-bd{width:18px;height:18px;border-radius:3px;background:#7FAE4F;color:white;font-family:'Cinzel',serif;font-size:8px;font-weight:700;display:inline-flex;align-items:center;justify-content:center}
-.srb-cell{font-size:10px;color:#5a3e2b;font-weight:600;text-align:center}
+.corde-bd{background:none;color:#000;font-family:'Cinzel',serif;font-size:13px;font-weight:900;display:inline-block}
+.e-marker{display:inline-block;margin-left:5px;padding:0 5px;border:1.5px solid #1A0F08;border-radius:4px;color:#1A0F08;font-family:'Cinzel',serif;font-size:10px;font-weight:900;line-height:14px;vertical-align:middle}
+.srb-cell{font-size:10px;color:#1A0F08;font-weight:800;text-align:center}
 .arr-line{background:#faf6ec;padding:6px 14px;text-align:center;font-size:9px;color:#8a7060;letter-spacing:.1em;border-top:1px solid var(--beige-d)}
 
 /* Perf chips */
-.pc{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;border-radius:3px;font-family:'Cinzel',serif;font-size:9px;font-weight:700;margin:1px}
+.pc{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;border-radius:3px;font-family:'Cinzel',serif;font-size:9px;font-weight:700;margin:1px 0.5px}
 .pc1{background:#c9a84c;color:#fff}
 .pc2{background:#aaa;color:#fff}
 .pc3{background:#cd7f32;color:#fff}
@@ -252,7 +253,7 @@ body.ar #lang-btn{margin-left:0;margin-right:8px}
 .cp-t3{font-size:10px;color:#D4C098;margin-top:4px;letter-spacing:.04em}
 
 /* Largeurs partagées : en-têtes de la barre verte ET colonnes des lignes (alignement garanti) */
-#cl-pv,#cl-pv-export{--w-corde:64px;--w-pds:84px;--w-temps:96px;--w-gap:104px}
+#cl-pv,#cl-pv-export{--w-corde:64px;--w-pds:84px;--w-temps:0px;--w-gap:130px}
 #cl-pv{container-type:inline-size}
 .cw-corde{width:var(--w-corde);min-width:var(--w-corde);flex:0 0 var(--w-corde)}
 .cw-pds{width:var(--w-pds);min-width:var(--w-pds);flex:0 0 var(--w-pds)}
@@ -322,11 +323,12 @@ body.ar #lang-btn{margin-left:0;margin-right:8px}
 .cl-pds-val small{font-family:'Inter',sans-serif;font-size:9px;font-weight:600;color:#7A5A3A;margin-left:2px}
 .cl-temps-val{font-family:'Cinzel',serif;font-size:14px;font-weight:800;color:#1A0F08;white-space:nowrap;direction:ltr;unicode-bidi:isolate}
 .cl-gap-val{font-size:15px;color:#2D5016;font-weight:800;font-style:italic;text-align:center;unicode-bidi:plaintext}
+.cl-c.cw-gap{flex-direction:column;gap:3px}
 .cl-empty{color:#b9a98a;font-weight:600;font-style:normal}
 
 /* Adaptation à la largeur de l'aperçu (et pas seulement de l'écran) */
 @container (max-width:760px){
-  .cp-course-hd,.cl-row{--w-corde:46px;--w-pds:62px;--w-temps:76px;--w-gap:72px;--w-rank:56px;--w-cas:58px;--cas-size:46px;--medal:32px}
+  .cp-course-hd,.cl-row{--w-corde:46px;--w-pds:62px;--w-temps:0px;--w-gap:92px;--w-rank:56px;--w-cas:58px;--cas-size:46px;--medal:32px}
   .cp-course-hd{padding-inline-start:16px}
   .cp-course-hd-prix{font-size:20px}
   .cp-course-hd-dist{font-size:16px}
@@ -337,7 +339,7 @@ body.ar #lang-btn{margin-left:0;margin-right:8px}
   .cl-pds-val{font-size:13px}.cl-temps-val{font-size:12px}.cl-gap-val{font-size:13px}
 }
 @container (max-width:520px){
-  .cp-course-hd,.cl-row{--w-corde:36px;--w-pds:48px;--w-temps:58px;--w-gap:56px;--w-rank:42px;--w-cas:46px;--cas-size:38px;--medal:28px}
+  .cp-course-hd,.cl-row{--w-corde:36px;--w-pds:48px;--w-temps:0px;--w-gap:72px;--w-rank:42px;--w-cas:46px;--cas-size:38px;--medal:28px}
   .cp-course-hd{padding-inline-start:12px}
   .cp-course-hd-prix{font-size:17px}
   .cp-course-hd-dist{font-size:14px;padding:1px 9px}
@@ -350,7 +352,7 @@ body.ar #lang-btn{margin-left:0;margin-right:8px}
 }
 @supports not (container-type:inline-size){
   @media (max-width:560px){
-    .cp-course-hd,.cl-row{--w-corde:36px;--w-pds:48px;--w-temps:58px;--w-gap:56px;--w-rank:42px;--w-cas:46px;--cas-size:38px;--medal:28px}
+    .cp-course-hd,.cl-row{--w-corde:36px;--w-pds:48px;--w-temps:0px;--w-gap:72px;--w-rank:42px;--w-cas:46px;--cas-size:38px;--medal:28px}
     .cp-course-hd{padding-inline-start:12px}
     .cp-course-hd-prix{font-size:17px}
     .cp-course-hd-dist{font-size:14px}
@@ -628,7 +630,7 @@ const I18N = {
     rankSuf1:'ER', rankSufN:'ÈME',
     cheval:'CHEVAL', proprio:'PROPRIÉTAIRE', eleveur:'ÉLEVEUR',
     jockey:'JOCKEY', entraineur:'ENTRAÎNEUR', ecart:'Écart',
-    lNature:'Nature de la course', copier:'Copier', hCorde:'Corde', hPds:'Poids', hTemps:'Temps', hEcart:'Écart', temps:'Temps',
+    lNature:'Nature de la course', copier:'Copier', hCorde:'Corde', hPds:'Poids', hTemps:'Temps', hEcart:'Écart', hTempsEcart:'Temps / Écart', temps:'Temps',
     statut:'Statut', partant:'Partant', nonPartant:'Non Partant',
     p2notice:'<strong>Importez le PDF</strong> ou utilisez les données de la Page 1.',
     aucunDonnee:'Aucune donnée',
@@ -692,7 +694,7 @@ const I18N = {
     kg:'كغ',
     cheval:'الحصان', proprio:'المالك', eleveur:'المربي',
     jockey:'الفارس', entraineur:'المدرب', ecart:'الفارق',
-    lNature:'نوع السباق', copier:'نسخ', hCorde:'الحبل', hPds:'الوزن', hTemps:'الزمن', hEcart:'الفارق', temps:'الزمن',
+    lNature:'نوع السباق', copier:'نسخ', hCorde:'الحبل', hPds:'الوزن', hTemps:'الزمن', hEcart:'الفارق', hTempsEcart:'الزمن / الفارق', temps:'الزمن',
     statut:'الحالة', partant:'مشارك', nonPartant:'غير مشارك',
     p2notice:'<strong>استورد ملف PDF</strong> أو استخدم بيانات الصفحة 1.',
     aucunDonnee:'لا توجد بيانات',
@@ -1045,7 +1047,7 @@ function parseXLS(rows){
       const elev2=''; // pas de colonne éleveur dans le fichier Excel
       cur.chevaux.push({num,nom,prop,elev:elev2.trim(),coul,jok:jok.trim(),entr:entr.trim(),orig:orig.trim(),
         pds:pds?parseInt(pds)||pds:'',s:S,rb:RB,age:age?parseInt(age)||age:'',
-        corde:corde?parseInt(corde)||corde:num,perf:perf.join(' '),cas:null});
+        corde:corde?parseInt(corde)||corde:num,perf:perf.join(' '),e:[7,8,9].some(k=>/^E$/i.test(s(r,k))),cas:null});
     }
     else if(cur&&hdrSeen&&(s(r,0).includes('1er')||s(r,0).includes('1ER'))){hdrSeen=false}
   }
@@ -1203,6 +1205,10 @@ function renderEd(){
               <span>👁️ ${t('cIRM')}</span>
             </label>
             ${h2.irm?'<span style="font-size:10px;color:var(--or);font-family:Cinzel,serif;letter-spacing:.05em">'+t('irmNote')+'</span>':''}
+            <label style="display:flex;align-items:center;gap:7px;cursor:pointer;font-size:11px;color:var(--txt-m);font-weight:600;margin:0 0 0 14px">
+              <input type="checkbox" ${h2.e?'checked':''} onchange="sH(${i},'e',this.checked)" style="width:15px;height:15px;accent-color:var(--or);cursor:pointer">
+              <span>E</span>
+            </label>
           </div>
         </div>
         <div class="cas-row">
@@ -1338,16 +1344,16 @@ function upPV(){
     rows+=`<tr>
       <td class="c">${cas}</td>
       <td class="c"><div class="hnum-bd">${h.num}</div></td>
-      <td style="min-width:120px"><strong style="font-family:Cinzel,serif;font-size:10.5px">${X(h,'nom')}${h.irm?' <span class="irm-marker" style="color:#c0392b;font-weight:900">(*)</span>':''}</strong><br><span style="font-size:9px;color:#2A1A10;font-weight:600">${X(h,'prop')}</span></td>
+      <td style="min-width:104px"><strong style="font-family:Cinzel,serif;font-size:10.5px">${X(h,'nom')}${h.irm?' <span class="irm-marker" style="color:#c0392b;font-weight:900">(*)</span>':''}${h.e?'<span class="e-marker">E</span>':''}</strong><br><span style="font-size:9px;color:#1A0F08;font-weight:800">${X(h,'prop')}</span></td>
       <td class="c"><div class="corde-bd">${h.corde||''}</div></td>
-      <td style="font-size:10px">${X(h,'jok')}</td>
+      <td style="font-size:10px;max-width:78px">${X(h,'jok')}</td>
       <td class="c">${h.pds||''}</td>
       <td class="c srb-cell">${X(h,'s')}</td>
       <td class="c srb-cell">${X(h,'rb')}</td>
       <td class="c">${h.age||''}</td>
-      <td style="font-size:9px;max-width:110px;color:#5a4030">${X(h,'orig')}</td>
-      <td style="font-size:9px;color:#7a5030;max-width:90px">${X(h,'elev')}</td>
-      <td style="font-size:9.5px;white-space:nowrap">${X(h,'entr')}</td>
+      <td style="font-size:9px;max-width:96px;color:#1A0F08;font-weight:800">${X(h,'orig')}</td>
+      <td style="font-size:9px;color:#1A0F08;font-weight:800;max-width:90px">${X(h,'elev')}</td>
+      <td style="font-size:9.5px;max-width:78px">${X(h,'entr')}</td>
       <td style="white-space:nowrap">${pchips(h.perf)}</td>
     </tr>`;
   });
@@ -1638,7 +1644,7 @@ function copyNatureP1(){copyText(XN((document.getElementById('f-nature').value||
 function copyNatureP2(){copyText(XN(natureOf(P2C[P2I])))}
 
 // ── Barre verte : titre agrandi (prix + distance) + intitulés des colonnes ──
-const CLW={corde:64,pds:84,temps:96,gap:104};
+const CLW={corde:64,pds:84,gap:130};
 function buildCourseHd(c){
   const nat=XN(natureOf(c));
   const chip=nat?`<button type="button" class="cp-course-hd-nat" onclick="copyNatureP2()" title="${t('copier')}"><span>${escH(nat)}</span><span class="cp-cp">📋</span></button>`:'';
@@ -1648,7 +1654,7 @@ function buildCourseHd(c){
         <div class="cp-course-hd-line"><span class="cp-course-hd-prix">${t('prixPrefix')} ${XP(c.prix)}</span>${c.dist?`<span class="cp-course-hd-dist">${c.dist} ${t('distM')}</span>`:''}</div>
       </div>
       <div class="cp-cols-hd">
-        <div class="cp-ch cw-corde">${t('hCorde')}</div><div class="cp-ch cw-pds">${t('hPds')}</div><div class="cp-ch cw-temps">${t('hTemps')}</div><div class="cp-ch cw-gap">${t('hEcart')}</div>
+        <div class="cp-ch cw-corde">${t('hCorde')}</div><div class="cp-ch cw-pds">${t('hPds')}</div><div class="cp-ch cw-gap">${t('hTempsEcart')}</div>
       </div>
     </div>`;
 }
@@ -1662,7 +1668,7 @@ function buildCourseHdExport(c){
         <div style="display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px"><span style="font-family:Cinzel,serif;font-size:12px;font-weight:700;color:#D4C098;letter-spacing:.14em">${t('courseNum')}${c.num}</span>${chip}</div>
         <div style="display:flex;align-items:center;flex-wrap:wrap;gap:6px 14px"><span style="font-family:Cinzel,serif;font-size:24px;font-weight:900;color:#FFF8E6;letter-spacing:.05em;line-height:1.15;text-shadow:0 1px 4px rgba(0,0,0,.35)">${t('prixPrefix')} ${XP(c.prix)}</span>${c.dist?`<span style="font-family:Cinzel,serif;font-size:18px;font-weight:900;color:#2D5016;background:#E8C97A;padding:2px 12px;border-radius:14px;letter-spacing:.04em;white-space:nowrap">${c.dist} ${t('distM')}</span>`:''}</div>
       </div>
-      <div style="display:flex;align-items:stretch;flex-shrink:0">${cell(CLW.corde,t('hCorde'))}${cell(CLW.pds,t('hPds'))}${cell(CLW.temps,t('hTemps'))}${cell(CLW.gap,t('hEcart'),'2px solid #C9A84C')}</div>
+      <div style="display:flex;align-items:stretch;flex-shrink:0">${cell(CLW.corde,t('hCorde'))}${cell(CLW.pds,t('hPds'))}${cell(CLW.gap,t('hTempsEcart'),'2px solid #C9A84C')}</div>
     </div>`;
 }
 // Cellules de colonnes (export PNG/PDF, styles en ligne)
@@ -1676,8 +1682,7 @@ function exportCols(h){
   return `<div style="display:flex;align-items:stretch;flex-shrink:0">
         <div style="${base}width:${CLW.corde}px;min-width:${CLW.corde}px;border-left:1px solid #e8dfc8">${corde}</div>
         <div style="${base}width:${CLW.pds}px;min-width:${CLW.pds}px;border-left:1px solid #e8dfc8"><span style="font-family:Cinzel,serif;font-size:15px;font-weight:900;color:#1A0F08;white-space:nowrap">${pdsHtml(h)}</span></div>
-        <div style="${base}width:${CLW.temps}px;min-width:${CLW.temps}px;border-left:1px solid #e8dfc8">${temps}</div>
-        <div style="${base}width:${CLW.gap}px;min-width:${CLW.gap}px;border-left:2px solid #C9A84C;background:#fdf8e8">${gap}</div>
+        <div style="${base}flex-direction:column;gap:3px;width:${CLW.gap}px;min-width:${CLW.gap}px;border-left:2px solid #C9A84C;background:#fdf8e8">${(h._temps||h._gap)?(h._temps?temps:'')+(h._gap?gap:''):dash}</div>
       </div>`;
 }
 
@@ -1715,8 +1720,7 @@ function buildClRows(pt, allRows){
       <div class="cl-cols">
         <div class="cl-c cw-corde">${hasCorde?`<span class="cl-corde-chip">${escH(h.corde)}</span>`:dash}</div>
         <div class="cl-c cw-pds"><span class="cl-pds-val">${pdsHtml(h)}</span></div>
-        <div class="cl-c cw-temps">${h._temps?`<span class="cl-temps-val">${escH(h._temps)}</span>`:dash}</div>
-        <div class="cl-c cw-gap">${gapTxt?`<span class="cl-gap-val">${escH(gapTxt)}</span>`:dash}</div>
+        <div class="cl-c cw-gap">${(h._temps||gapTxt)?`${h._temps?`<span class="cl-temps-val">${escH(h._temps)}</span>`:''}${gapTxt?`<span class="cl-gap-val">${escH(gapTxt)}</span>`:''}`:dash}</div>
       </div>
     </div>`;
   });
@@ -2008,10 +2012,11 @@ function parseOfficialPDF(allWords){
     if(!dossardW)continue;
     const num=parseInt(dossardW.str);
 
-    const nomW=line.words.find(w=>w.x>125&&w.x<290&&w!==dossardW&&w.str!=='(*)'&&w.str!=='*');
+    const nomW=line.words.find(w=>w.x>125&&w.x<290&&w!==dossardW&&w.str!=='(*)'&&w.str!=='*'&&w.str!=='E');
     if(!nomW)continue;
     const nom=cl(nomW.str.replace(/\s*\(\*\)\s*$/,''));
     const irm=line.words.some(w=>w.x>=230&&w.x<=245&&w.str==='(*)');
+    const eFlag=line.words.some(w=>w.x<770&&/^E$/i.test(w.str));
 
     const prop=cl(line.words.filter(w=>w.x<116).map(w=>w.str).join(' '));
 
@@ -2048,7 +2053,7 @@ function parseOfficialPDF(allWords){
     const perf=cl(perfWords.map(w=>w.str).join(' '));
 
     cur.chevaux.push({num,nom,prop,elev,coul:'',jok,entr,orig,
-      pds:pds?parseFloat(pds)||pds:'',s:S,rb:RB,age,corde,perf,irm,cas:null});
+      pds:pds?parseFloat(pds)||pds:'',s:S,rb:RB,age,corde,perf,irm,e:eFlag,cas:null});
   }
 
   if(cur&&cur.chevaux.length)courses.push(cur);
