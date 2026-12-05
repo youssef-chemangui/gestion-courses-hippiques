@@ -1836,6 +1836,8 @@ function copyNatureP2(){copyText(XN(natureOf(P2C[P2I])))}
 
 // ── Barre verte : titre agrandi (prix + distance) + intitulés des colonnes ──
 const CLW={corde:64,pds:84,gap:130};
+// Classement : toute l'écriture en gras (aperçu + export)
+function boldAll(root){root.querySelectorAll('*').forEach(el=>{if(parseInt(getComputedStyle(el).fontWeight)<700)el.style.fontWeight='700'})}
 function buildCourseHd(c){
   const nat=XN(natureOf(c));
   const chip=nat?`<button type="button" class="cp-course-hd-nat" onclick="copyNatureP2()" title="${t('copier')}"><span>${escH(nat)}</span><span class="cp-cp">📋</span></button>`:'';
@@ -1950,6 +1952,7 @@ function renderClPV(c,pt,np){
       <div style="padding:10px 14px 4px;text-align:center"><span style="font-family:'Cinzel',serif;font-size:9px;color:#9A7A50;letter-spacing:.12em">${t('footerDoc')}</span></div>
     </div>
     ${spFooter()}`;
+  boldAll(pv);
 }
 
 function buildExportPreview(c,pt,np){
@@ -2040,6 +2043,7 @@ function buildExportPreview(c,pt,np){
     </div>`;
 
   document.body.appendChild(tmp);
+  boldAll(tmp);
   return tmp;
 }
 
