@@ -155,8 +155,16 @@ body.ar #lang-btn{margin-left:0;margin-right:8px}
 .doc-wm{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) rotate(-8deg);pointer-events:none;z-index:5;width:480px;opacity:0;transition:opacity .3s}
 .doc-wm.vis{opacity:.16}
 .doc-hband{background:linear-gradient(135deg,var(--brun) 0%,var(--brun-m) 50%,var(--brun) 100%);padding:18px 28px;display:flex;align-items:center;gap:18px;position:relative;z-index:1;border-bottom:3px solid var(--or)}
-.doc-logo-slot{width:80px;height:80px;flex-shrink:0;display:flex;align-items:center;justify-content:center;overflow:hidden;cursor:pointer;background:transparent}
-.doc-logo-slot img{width:100%;height:100%;object-fit:contain;filter:brightness(0) invert(1)}
+.doc-logo-slot{min-width:80px;height:80px;flex-shrink:0;display:flex;align-items:center;justify-content:center;gap:10px;overflow:hidden;cursor:pointer;background:transparent}
+.hd-l{width:80px;height:80px;flex-shrink:0;display:flex;align-items:center;justify-content:center}
+.hd-sep{width:1px;height:48px;background:rgba(232,201,122,.45);flex-shrink:0}
+.hd-partner{box-sizing:border-box;height:60px;max-width:120px;object-fit:contain;flex-shrink:0;cursor:pointer}
+.hd-partner.col,.cp-partner img.col{background:#FFF8E6;padding:5px 8px;border-radius:8px;border:1px solid rgba(201,168,76,.65)}
+.doc-hband.has-partner .hd-l{width:64px;height:64px}
+.doc-hband.has-partner .hd-partner{height:50px;max-width:96px}
+.doc-hband.has-partner .hd-sep{height:40px}
+.doc-hband.has-partner .doc-ht{font-size:18px}
+.hd-l img{width:100%;height:100%;object-fit:contain;filter:brightness(0) invert(1)}
 .doc-logo-slot .ph{font-size:10px;color:var(--or-d);text-align:center;font-family:'Cinzel',serif;letter-spacing:.05em}
 .doc-hctr{flex:1;text-align:center}
 .doc-ht{font-family:'Cinzel',serif;font-size:21px;font-weight:900;color:var(--or-l);letter-spacing:.05em;text-shadow:0 2px 8px rgba(0,0,0,.4)}
@@ -183,8 +191,8 @@ body.ar #lang-btn{margin-left:0;margin-right:8px}
 .ht td.c{text-align:center}
 .ht tr:nth-child(even) td{background:#fdf8f0}
 .ht tr:hover td{background:#fef4d8}
-.hcas{width:36px;height:36px;object-fit:contain;border-radius:0;cursor:pointer;border:none;background:transparent}
-.hcas-ph{width:36px;height:36px;background:transparent;border:none;border-radius:0;display:flex;align-items:center;justify-content:center;font-size:16px;cursor:pointer}
+.hcas{display:block;margin:0 auto;width:36px;height:36px;object-fit:contain;border-radius:0;cursor:pointer;border:none;background:transparent}
+.hcas-ph{margin:0 auto;width:36px;height:36px;background:transparent;border:none;border-radius:0;display:flex;align-items:center;justify-content:center;font-size:16px;cursor:pointer}
 .hnum-bd{width:20px;height:20px;border-radius:50%;background:var(--brun);color:var(--beige);font-family:'Cinzel',serif;font-size:9px;font-weight:700;display:inline-flex;align-items:center;justify-content:center}
 .corde-bd{background:none;color:#000;font-family:'Cinzel',serif;font-size:13px;font-weight:900;display:inline-block}
 .e-marker{display:inline-block;margin-left:5px;padding:0 5px;border:1.5px solid #1A0F08;border-radius:4px;color:#1A0F08;font-family:'Cinzel',serif;font-size:10px;font-weight:900;line-height:14px;vertical-align:middle}
@@ -318,7 +326,7 @@ body.ar #lang-btn{margin-left:0;margin-right:8px}
 .cl-cols{display:flex;align-items:stretch;flex-shrink:0}
 .cl-c{display:flex;align-items:center;justify-content:center;padding:6px 4px;border-left:1px solid #e8dfc8;text-align:center}
 .cl-c.cw-gap{border-left:2px solid #C9A84C;background:#fdf8e8}
-.cl-corde-chip{width:30px;height:30px;border-radius:6px;background:#7FAE4F;color:#fff;font-family:'Cinzel',serif;font-size:14px;font-weight:900;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.cl-corde-chip{background:none;color:#000;font-family:'Cinzel',serif;font-size:18px;font-weight:900;display:inline-block}
 .cl-pds-val{font-family:'Cinzel',serif;font-size:15px;font-weight:900;color:#1A0F08;white-space:nowrap}
 .cl-pds-val small{font-family:'Inter',sans-serif;font-size:9px;font-weight:600;color:#7A5A3A;margin-left:2px}
 .cl-temps-val{font-family:'Cinzel',serif;font-size:14px;font-weight:800;color:#1A0F08;white-space:nowrap;direction:ltr;unicode-bidi:isolate}
@@ -335,7 +343,7 @@ body.ar #lang-btn{margin-left:0;margin-right:8px}
   .cp-ch{font-size:9px;letter-spacing:.04em}
   .cl-info-col{padding:8px 10px}
   .cl-info-name{font-size:14px}
-  .cl-corde-chip{width:26px;height:26px;font-size:12px}
+  .cl-corde-chip{font-size:15px}
   .cl-pds-val{font-size:13px}.cl-temps-val{font-size:12px}.cl-gap-val{font-size:13px}
 }
 @container (max-width:520px){
@@ -345,7 +353,7 @@ body.ar #lang-btn{margin-left:0;margin-right:8px}
   .cp-course-hd-dist{font-size:14px;padding:1px 9px}
   .cp-ch{font-size:8px;letter-spacing:0}
   .cl-info-name{font-size:13px}
-  .cl-corde-chip{width:22px;height:22px;font-size:11px;border-radius:5px}
+  .cl-corde-chip{font-size:13px}
   .cl-pds-val{font-size:11px}.cl-pds-val small{display:block;margin:0;font-size:8px}
   .cl-temps-val{font-size:10px}.cl-gap-val{font-size:11px}
   .cl-rank-sup{display:none}
@@ -358,8 +366,38 @@ body.ar #lang-btn{margin-left:0;margin-right:8px}
     .cp-course-hd-dist{font-size:14px}
     .cp-ch{font-size:8px;letter-spacing:0}
     .cl-pds-val{font-size:11px}.cl-temps-val{font-size:10px}.cl-gap-val{font-size:11px}
-    .cl-corde-chip{width:22px;height:22px;font-size:11px}
+    .cl-corde-chip{font-size:13px}
   }
+}
+
+/* Partenaire + sponsors */
+.opt{display:flex;align-items:center;gap:7px;font-size:11px;color:var(--txt-m);font-weight:600;cursor:pointer;margin:8px 0 0}
+.opt input{width:15px;height:15px;accent-color:var(--or);cursor:pointer;flex-shrink:0}
+.sp-foot{background:linear-gradient(180deg,#fdf8ec,#f5edd8);border-top:2px solid #C9A84C;padding:10px 18px 12px;text-align:center;position:relative;z-index:1}
+.sp-foot-t{display:block;font-family:'Cinzel',serif;font-size:9px;font-weight:700;color:#9A7A28;letter-spacing:.22em;text-transform:uppercase;margin-bottom:7px}
+.sp-foot-logos{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 26px}
+.sp-foot-logos img{height:38px;max-width:120px;object-fit:contain}
+.sp-ed-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.sp-th{position:relative;width:46px;height:34px;border:1px solid var(--bdr-or);border-radius:4px;background:#fff;display:flex;align-items:center;justify-content:center}
+.sp-th img{max-width:100%;max-height:100%;object-fit:contain}
+.sp-th button{position:absolute;top:-7px;right:-7px;width:16px;height:16px;border-radius:50%;border:none;background:var(--danger);color:#fff;font-size:9px;line-height:16px;padding:0;cursor:pointer}
+.cp-logos{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.cp-partner{display:flex;align-items:center;gap:10px}
+.cp-partner img{box-sizing:border-box;height:60px;max-width:120px;object-fit:contain}
+.cp-sep{width:1px;height:48px;background:rgba(232,201,122,.45)}
+@container (max-width:760px){
+  .cp-logo,.cp-logo-ph{width:64px;height:64px}
+  .cp-partner img{height:48px;max-width:90px}
+  .sp-foot-logos img{height:30px;max-width:90px}
+}
+@container (max-width:520px){
+  .cp-hband{padding:14px 12px;gap:8px}
+  .cp-hband>.cp-logos:last-child{display:none}
+  .cp-logo,.cp-logo-ph{width:44px;height:44px}
+  .cp-partner{gap:6px}.cp-logos{gap:6px}
+  .cp-partner img{height:34px;max-width:60px;padding:3px 5px}
+  .cp-sep{height:30px}
+  .sp-foot{padding:8px 10px 10px}.sp-foot-logos{gap:6px 16px}.sp-foot-logos img{height:24px;max-width:70px}
 }
 
 /* Page 2 : titre de course agrandi + nature */
@@ -484,6 +522,22 @@ body.ar #lang-btn{margin-left:0;margin-right:8px}
       </div>
 
       <div class="sec">
+        <div class="sec-hd" data-i18n="secPartSp">Partenaire &amp; sponsors</div>
+        <div class="logo-row">
+          <div class="logo-box" onclick="pickPartner()"><span class="js-pph">🤝</span><img class="js-pimg" src="" style="display:none"></div>
+          <div style="display:flex;flex-direction:column;gap:4px">
+            <button class="btn btn-out btn-sm" onclick="pickPartner()"><span data-i18n="btnPartner">Logo partenaire</span></button>
+            <button class="btn btn-out btn-sm" onclick="clrPartner()"><span data-i18n="btnEffacer">✕ Effacer</span></button>
+          </div>
+        </div>
+        <label class="opt"><input type="checkbox" class="js-opt-partner" checked onchange="setOpt('partner',this.checked)"><span data-i18n="optPartner">Afficher le partenaire à côté du logo</span></label>
+        <label class="opt"><input type="checkbox" class="js-opt-pcol" checked onchange="setOpt('pcol',this.checked)"><span data-i18n="optPcol">Garder les couleurs du partenaire</span></label>
+        <label class="opt"><input type="checkbox" class="js-opt-sp" checked onchange="setOpt('sp',this.checked)"><span data-i18n="optSp">Afficher les sponsors sous la casaque</span></label>
+        <div class="sp-ed-row js-sp-list" style="margin-top:10px"></div>
+        <button class="btn btn-out btn-sm btn-full" style="margin-top:8px" onclick="pickSp()"><span data-i18n="btnSpAdd">➕ Ajouter un logo sponsor</span></button>
+      </div>
+
+      <div class="sec">
         <div class="sec-hd" data-i18n="exports">Exports</div>
         <button class="btn btn-gold btn-sm btn-full" onclick="expPDF()"><span data-i18n="btnExpPDF">📄 Export PDF (données embarquées)</span></button>
         <button class="btn btn-out btn-sm btn-full" onclick="expPNG()"><span data-i18n="btnExpPNG">🖼️ Export PNG haute résolution</span></button>
@@ -533,6 +587,7 @@ body.ar #lang-btn{margin-left:0;margin-right:8px}
             <span id="dprog"></span>
           </div>
           <div class="doc-body" id="dbody"><div class="notice"><span data-i18n="noData">Les données apparaîtront ici.</span></div></div>
+          <div id="dsp"></div>
         </div>
       </div>
     </div>
@@ -565,6 +620,21 @@ body.ar #lang-btn{margin-left:0;margin-right:8px}
           <div id="p2sum" style="font-size:11px;color:var(--txt-mu)" data-i18n="aucunDonnee">Aucune donnée</div>
         </div>
         <div class="sec">
+          <div class="sec-hd" data-i18n="secPartSp">Partenaire &amp; sponsors</div>
+          <div class="logo-row">
+            <div class="logo-box" onclick="pickPartner()"><span class="js-pph">🤝</span><img class="js-pimg" src="" style="display:none"></div>
+            <div style="display:flex;flex-direction:column;gap:4px">
+              <button class="btn btn-out btn-sm" onclick="pickPartner()"><span data-i18n="btnPartner">Logo partenaire</span></button>
+              <button class="btn btn-out btn-sm" onclick="clrPartner()"><span data-i18n="btnEffacer">✕ Effacer</span></button>
+            </div>
+          </div>
+          <label class="opt"><input type="checkbox" class="js-opt-partner" checked onchange="setOpt('partner',this.checked)"><span data-i18n="optPartner">Afficher le partenaire à côté du logo</span></label>
+          <label class="opt"><input type="checkbox" class="js-opt-pcol" checked onchange="setOpt('pcol',this.checked)"><span data-i18n="optPcol">Garder les couleurs du partenaire</span></label>
+          <label class="opt"><input type="checkbox" class="js-opt-sp" checked onchange="setOpt('sp',this.checked)"><span data-i18n="optSp">Afficher les sponsors sous la casaque</span></label>
+          <div class="sp-ed-row js-sp-list" style="margin-top:10px"></div>
+        <button class="btn btn-out btn-sm btn-full" style="margin-top:8px" onclick="pickSp()"><span data-i18n="btnSpAdd">➕ Ajouter un logo sponsor</span></button>
+        </div>
+        <div class="sec">
           <div class="sec-hd" data-i18n="exportsClass">Exports classement</div>
           <button class="btn btn-gold btn-sm btn-full" onclick="expClPNG()"><span data-i18n="btnExpPNGCl">🖼️ Export PNG classement</span></button>
           <button class="btn btn-out btn-sm btn-full" onclick="expClPDF()"><span data-i18n="btnExpPDFCl">📄 Export PDF classement</span></button>
@@ -580,6 +650,8 @@ body.ar #lang-btn{margin-left:0;margin-right:8px}
 
 <div class="toast" id="toast"></div>
 <input type="file" id="casin" accept="image/*,.pdf" style="display:none">
+<input type="file" id="pli" accept="image/*" style="display:none" onchange="hdlPartner(event)">
+<input type="file" id="spin" accept="image/*" multiple style="display:none">
 
 <script>
 // ═══════════════════════
@@ -601,6 +673,7 @@ const I18N = {
     lDate:'Date', lJournee:'Journée', lCond:'Conditions',
     btnDemo:'📊 Programme 10 mai 2026',
     btnChoixLogo:'Choisir logo', btnEffacer:'✕ Effacer',
+    secPartSp:'Partenaire & sponsors', btnPartner:'Logo partenaire', optPartner:'Afficher le partenaire à côté du logo', optPcol:'Garder les couleurs du partenaire', optSp:'Afficher les sponsors en bas du document', btnSpAdd:'➕ Ajouter un logo sponsor', spFoot:'Sponsors',
     btnExpPDF:'📄 Export PDF (données embarquées)',
     btnExpPNG:'🖼️ Export PNG haute résolution', btnImprimer:'🖨️ Imprimer',
     btnAjouterCheval:'➕ Ajouter un cheval',
@@ -664,6 +737,7 @@ const I18N = {
     lDate:'التاريخ', lJournee:'الجولة', lCond:'الشروط',
     btnDemo:'📊 برنامج 10 مايو 2026',
     btnChoixLogo:'اختيار الشعار', btnEffacer:'✕ حذف',
+    secPartSp:'الشريك والرعاة', btnPartner:'شعار الشريك', optPartner:'إظهار الشريك بجانب الشعار', optPcol:'الاحتفاظ بألوان الشريك', optSp:'إظهار الرعاة أسفل الوثيقة', btnSpAdd:'➕ إضافة شعار راعٍ', spFoot:'الرعاة',
     btnExpPDF:'📄 تصدير PDF (مع البيانات)',
     btnExpPNG:'🖼️ تصدير PNG عالي الجودة', btnImprimer:'🖨️ طباعة',
     btnAjouterCheval:'➕ إضافة حصان',
@@ -860,6 +934,7 @@ function toggleLang(){
 let AC = []; // allCourses
 let AI = 0;  // activeCourseIdx
 let LOGO = null;
+let PARTNER=null, PARTNER_W=null, SHOW_PARTNER=true, PARTNER_COLOR=true, SHOW_SP=true, SPONSORS=[];
 let P2C = [];
 let P2I = 0;
 let _CAS = -1; // pending casaque idx
@@ -1108,6 +1183,7 @@ function procP1PDF(file){
 function p1Loaded(payload){
   AC=payload.courses||[];
   AI=0;
+  loadPartner(payload);
   if(payload.logo){
     LOGO=payload.logo;
     document.getElementById('limg').src=LOGO;
@@ -1271,6 +1347,90 @@ function pdftoCas(file,idx){
 // ═══════════════════════
 // LOGO
 // ═══════════════════════
+// ═══════════════════════
+// PARTENAIRE + SPONSORS
+// ═══════════════════════
+function resizeImg(file,maxPx,cb){
+  const rd=new FileReader();
+  rd.onload=ev=>{const img=new Image();img.onload=()=>{
+    const w0=img.naturalWidth||300,h0=img.naturalHeight||150;
+    const sc=Math.min(1,maxPx/Math.max(w0,h0));
+    const cv=document.createElement('canvas');cv.width=Math.max(1,Math.round(w0*sc));cv.height=Math.max(1,Math.round(h0*sc));
+    cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);
+    cb(cv.toDataURL('image/png'));
+  };img.onerror=()=>cb(null);img.src=ev.target.result};
+  rd.onerror=()=>cb(null);rd.readAsDataURL(file);
+}
+// Version blanche (silhouette) du logo partenaire, comme le logo de l'entreprise ; hasAlpha=false → fond plein, on garde les couleurs
+function makeWhite(src,cb){
+  const img=new Image();
+  img.onload=()=>{
+    const cv=document.createElement('canvas');cv.width=img.naturalWidth||1;cv.height=img.naturalHeight||1;
+    const ctx=cv.getContext('2d');ctx.drawImage(img,0,0);
+    const d=ctx.getImageData(0,0,cv.width,cv.height).data;let tr=0,n=0;
+    for(let i=3;i<d.length;i+=28){n++;if(d[i]<250)tr++}
+    const hasAlpha=n>0&&tr/n>0.02;
+    ctx.globalCompositeOperation='source-in';ctx.fillStyle='#fff';ctx.fillRect(0,0,cv.width,cv.height);
+    cb(cv.toDataURL('image/png'),hasAlpha);
+  };
+  img.onerror=()=>cb(null,true);img.src=src;
+}
+const partnerSrc=()=>PARTNER_COLOR?PARTNER:(PARTNER_W||PARTNER);
+function partnerOn(){return !!(PARTNER&&SHOW_PARTNER)}
+function logoRefresh(){upPV();refreshClLogo()}
+function syncLogoUI(){
+  document.querySelectorAll('.js-pimg').forEach(i=>{i.src=PARTNER||'';i.style.display=PARTNER?'block':'none'});
+  document.querySelectorAll('.js-pph').forEach(x=>x.style.display=PARTNER?'none':'');
+  document.querySelectorAll('.js-opt-partner').forEach(c=>c.checked=SHOW_PARTNER);
+  document.querySelectorAll('.js-opt-pcol').forEach(c=>c.checked=PARTNER_COLOR);
+  document.querySelectorAll('.js-opt-sp').forEach(c=>c.checked=SHOW_SP);
+  document.querySelectorAll('.js-sp-list').forEach(d=>d.innerHTML=spListHtml());
+}
+function setOpt(k,v){
+  if(k==='partner')SHOW_PARTNER=v;else if(k==='pcol')PARTNER_COLOR=v;else if(k==='sp')SHOW_SP=v;
+  syncLogoUI();logoRefresh();
+}
+function pickPartner(){document.getElementById('pli').click()}
+function hdlPartner(e){
+  const f=e.target.files[0];e.target.value='';if(!f)return;
+  resizeImg(f,360,url=>{
+    if(!url){toast('❌ Image illisible');return}
+    PARTNER=url;SHOW_PARTNER=true;
+    makeWhite(url,(w,hasAlpha)=>{
+      PARTNER_W=w;
+      if(!hasAlpha){PARTNER_COLOR=true;toast('ℹ️ Logo sans transparence : couleurs d’origine conservées')}
+      syncLogoUI();logoRefresh();
+    });
+  });
+}
+function clrPartner(){PARTNER=null;PARTNER_W=null;syncLogoUI();logoRefresh()}
+function loadPartner(payload){
+  if(payload&&Array.isArray(payload.sponsors)){SPONSORS=payload.sponsors.slice(0,8);syncLogoUI()}
+  if(!payload||!payload.partner)return;
+  PARTNER=payload.partner;
+  const o=payload.opts||{};
+  if(o.partner!==undefined)SHOW_PARTNER=!!o.partner;
+  if(o.pcol!==undefined)PARTNER_COLOR=!!o.pcol;
+  if(o.sp!==undefined)SHOW_SP=!!o.sp;
+  syncLogoUI();
+  makeWhite(PARTNER,w=>{PARTNER_W=w;logoRefresh()});
+}
+// Sponsors de la société : bandeau en bas du document (8 logos max)
+function pickSp(){document.getElementById('spin').click()}
+document.getElementById('spin').addEventListener('change',ev=>{
+  const files=[...ev.target.files];ev.target.value='';if(!files.length)return;
+  Promise.all(files.map(f=>new Promise(res=>resizeImg(f,300,res)))).then(imgs=>{
+    imgs=imgs.filter(Boolean);if(!imgs.length)return;
+    SPONSORS=SPONSORS.concat(imgs).slice(0,8);SHOW_SP=true;
+    syncLogoUI();logoRefresh();
+  });
+});
+function rmSp(k){SPONSORS.splice(k,1);syncLogoUI();logoRefresh()}
+function spListHtml(){return SPONSORS.map((x,k)=>`<span class="sp-th"><img src="${x}"><button type="button" onclick="rmSp(${k})">✕</button></span>`).join('')}
+const spOn=()=>SHOW_SP&&SPONSORS.length>0;
+function spFooter(){return spOn()?`<div class="sp-foot"><span class="sp-foot-t">${t('spFoot')}</span><div class="sp-foot-logos">${SPONSORS.map(x=>`<img src="${x}">`).join('')}</div></div>`:''}
+function spFooterX(){return spOn()?`<div style="background:linear-gradient(180deg,#fdf8ec,#f5edd8);border-top:2px solid #C9A84C;padding:10px 18px 14px;text-align:center"><span style="display:block;font-family:Cinzel,serif;font-size:9px;font-weight:700;color:#9A7A28;letter-spacing:.22em;text-transform:uppercase;margin-bottom:7px">${t('spFoot')}</span><div style="display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 26px">${SPONSORS.map(x=>`<img src="${x}" style="height:38px;max-width:120px;object-fit:contain">`).join('')}</div></div>`:''}
+
 function hdlLogo(e){
   const f=e.target.files[0];if(!f)return;
   const r=new FileReader();
@@ -1317,9 +1477,12 @@ function upPV(){
   // Logo
   const dls=document.getElementById('dls');
   const dls2=document.getElementById('dls2');
-  const logoHtml=LOGO?`<img src="${LOGO}" style="width:100%;height:100%;object-fit:contain;filter:brightness(0) invert(1)">`:`<div class="ph">LOGO</div>`;
-  dls.innerHTML=logoHtml;
-  dls2.innerHTML=logoHtml;
+  const logoHtml=`<div class="hd-l">${LOGO?`<img src="${LOGO}" style="width:100%;height:100%;object-fit:contain;filter:brightness(0) invert(1)">`:`<div class="ph">LOGO</div>`}</div>`;
+  const pHtml=partnerOn()?`<span class="hd-sep"></span><img class="hd-partner${PARTNER_COLOR?' col':''}" src="${partnerSrc()}" onclick="event.stopPropagation();pickPartner()">`:'';
+  document.querySelector('.doc-hband').classList.toggle('has-partner',partnerOn());
+  document.getElementById('dsp').innerHTML=spFooter();
+  dls.innerHTML=logoHtml+pHtml;
+  dls2.innerHTML=logoHtml+pHtml;
   const wm=document.getElementById('docwm');
   if(LOGO){wm.src=LOGO;wm.classList.add('vis')}else wm.classList.remove('vis');
 
@@ -1407,7 +1570,7 @@ function addWM(canvas){
 // EXPORT PDF — JSON stored as invisible white text layer
 // The key fix: split b64 into short chunks to avoid PDF renderer joining/breaking characters
 // ═══════════════════════
-function mkPayload(){saveFormToAC();return{courses:AC,meta:{title:document.getElementById('f-title').value,hippo:document.getElementById('f-hippo').value,journee:document.getElementById('f-journee').value,date:document.getElementById('f-date').value},logo:LOGO}}
+function mkPayload(){saveFormToAC();return{courses:AC,meta:{title:document.getElementById('f-title').value,hippo:document.getElementById('f-hippo').value,journee:document.getElementById('f-journee').value,date:document.getElementById('f-date').value},logo:LOGO,partner:PARTNER,opts:{partner:SHOW_PARTNER,pcol:PARTNER_COLOR,sp:SHOW_SP},sponsors:SPONSORS}}
 
 // Draw watermark on canvas after html2canvas capture (data:URL safe, bypasses DOM image issues)
 function applyLogoCanvas(canvas){
@@ -1521,6 +1684,7 @@ function procP2PDF(file){
 
 function p2Loaded(payload){
   P2C=payload.courses||[];
+  loadPartner(payload);
   if(payload.logo)LOGO=payload.logo;
   if(payload.meta){
     if(payload.meta.title)document.getElementById('f-title').value=fixTitle(payload.meta.title);
@@ -1676,7 +1840,7 @@ function exportCols(h){
   const base='display:flex;align-items:center;justify-content:center;text-align:center;padding:6px 4px;box-sizing:border-box;';
   const dash='<span style="color:#b9a98a;font-weight:600">—</span>';
   const hasCorde=h.corde!==undefined&&h.corde!==null&&h.corde!=='';
-  const corde=hasCorde?`<span style="width:30px;height:30px;border-radius:6px;background:#7FAE4F;color:#fff;font-family:Cinzel,serif;font-size:14px;font-weight:900;display:inline-flex;align-items:center;justify-content:center">${escH(h.corde)}</span>`:dash;
+  const corde=hasCorde?`<span style="color:#000;font-family:Cinzel,serif;font-size:18px;font-weight:900">${escH(h.corde)}</span>`:dash;
   const temps=h._temps?`<span style="font-family:Cinzel,serif;font-size:14px;font-weight:800;color:#1A0F08;white-space:nowrap;direction:ltr;unicode-bidi:isolate">${escH(h._temps)}</span>`:dash;
   const gap=h._gap?`<span style="font-size:15px;color:#2D5016;font-weight:800;font-style:italic;unicode-bidi:plaintext">${escH(h._gap)}</span>`:dash;
   return `<div style="display:flex;align-items:stretch;flex-shrink:0">
@@ -1735,6 +1899,7 @@ function renderClPV(c,pt,np){
   const logoHtml=LOGO
     ?`<div class="cp-logo"><img src="${LOGO}"></div>`
     :`<div class="cp-logo-ph"></div>`;
+  const logoGrp=`<div class="cp-logos">${logoHtml}${partnerOn()?`<div class="cp-partner"><span class="cp-sep"></span><img class="${PARTNER_COLOR?'col':''}" src="${partnerSrc()}"></div>`:''}</div>`;
 
   const rows=buildClRows(pt, true);
   const npH=np.length?`<div class="cp-np"><div class="cp-np-t">${t('npLabel')} :</div><div class="cp-np-tags">${np.map(h=>`<span class="np-tag">${t('nLbl')}${h.num} ${X(h,'nom')}</span>`).join('')}</div></div>`:'';
@@ -1742,13 +1907,13 @@ function renderClPV(c,pt,np){
   pv.innerHTML=`
     <img class="cpwm${LOGO?' vis':''}" src="${LOGO||''}">
     <div class="cp-hband">
-      ${logoHtml}
+      ${logoGrp}
       <div class="cp-htxt">
         <div class="cp-t1">${title}</div>
         <div class="cp-t2">${t('arabianSeries')}</div>
         <div class="cp-t3">${date}${date&&hippo?' | ':''}${hippo}</div>
       </div>
-      ${logoHtml}
+      ${logoGrp}
     </div>
     ${buildCourseHd(c)}
     <div class="cp-body">
@@ -1756,7 +1921,8 @@ function renderClPV(c,pt,np){
       <div>${rows}</div>
       ${npH}
       <div style="padding:10px 14px 4px;text-align:center"><span style="font-family:'Cinzel',serif;font-size:9px;color:#9A7A50;letter-spacing:.12em">${t('footerDoc')}</span></div>
-    </div>`;
+    </div>
+    ${spFooter()}`;
 }
 
 function buildExportPreview(c,pt,np){
@@ -1815,6 +1981,7 @@ function buildExportPreview(c,pt,np){
   const logoHtml=LOGO
     ?`<div style="width:80px;height:80px;flex-shrink:0;overflow:hidden;background:transparent"><img src="${LOGO}" style="width:100%;height:100%;object-fit:contain;filter:brightness(0) invert(1)"></div>`
     :`<div style="width:80px;height:80px;flex-shrink:0"></div>`;
+  const logoGrp=`<div style="display:flex;align-items:center;gap:10px;flex-shrink:0">${logoHtml}${partnerOn()?`<span style="width:1px;height:48px;background:rgba(232,201,122,.45)"></span><img src="${partnerSrc()}" style="box-sizing:border-box;height:60px;max-width:120px;object-fit:contain;${PARTNER_COLOR?'background:#FFF8E6;padding:5px 8px;border-radius:8px;border:1px solid rgba(201,168,76,.65)':''}">`:''}</div>`;
 
   const tmp=document.createElement('div');
   tmp.id='cl-pv-export';
@@ -1823,13 +1990,13 @@ function buildExportPreview(c,pt,np){
   tmp.innerHTML=`
     <img class="cpwm${LOGO?' vis':''}" src="${LOGO||''}">
     <div style="background:linear-gradient(135deg,#3D2B1F 0%,#5A3E2B 50%,#3D2B1F 100%);padding:20px 28px;display:flex;align-items:center;gap:18px;border-bottom:3px solid #C9A84C">
-      ${logoHtml}
+      ${logoGrp}
       <div style="flex:1;text-align:center">
         <div style="font-family:Cinzel,serif;font-size:24px;font-weight:900;color:#E8C97A;letter-spacing:.06em;text-shadow:0 2px 8px rgba(0,0,0,.4)">${title}</div>
         <div style="font-family:Cinzel,serif;font-size:11px;color:#E8D8B8;letter-spacing:.18em;margin-top:3px;text-transform:uppercase">${t('arabianSeries')}</div>
         <div style="font-size:10px;color:#D4C098;margin-top:4px;letter-spacing:.04em">${date}${date&&hippo?' | ':''}${hippo}</div>
       </div>
-      ${logoHtml}
+      ${logoGrp}
     </div>
     ${buildCourseHdExport(c)}
     <div style="background:#ffffff;border:1.5px solid #C9A84C;border-radius:4px;margin:14px 14px 0;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.08)">
@@ -1842,6 +2009,7 @@ function buildExportPreview(c,pt,np){
     <div style="padding:10px 14px 14px;text-align:center">
       <span style="font-family:Cinzel,serif;font-size:9px;color:#9A7A50;letter-spacing:.12em">${t('footerDoc')}</span>
     </div>
+    ${spFooterX()}
     </div>`;
 
   document.body.appendChild(tmp);
