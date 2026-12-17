@@ -8,7 +8,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Inter:wght@300;400;500;600;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Inter:wght@300;400;500;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
 :root {
   --or:#C9A84C; --or-l:#E8C97A; --or-d:#9A7A28;
@@ -177,7 +177,7 @@ body.ar #lang-btn{margin-left:0;margin-right:8px}
 .cb{border:1.5px solid var(--or);border-radius:var(--r);margin-bottom:20px;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,.1)}
 .cb-hd{background:linear-gradient(135deg,var(--brun),var(--brun-m));padding:9px 14px;display:flex;align-items:center;justify-content:space-between}
 .cb-num{font-family:'Cinzel',serif;font-size:17px;font-weight:900;color:var(--or-l)}
-.cb-prix{font-family:'Cinzel',serif;font-size:17px;font-weight:900;color:var(--beige);margin-left:14px}
+.cb-prix{font-family:'Cinzel',serif;font-size:17px;font-weight:900;color:var(--beige);margin-inline-start:14px}
 .cb-pills{display:flex;gap:7px;align-items:center}
 .cb-pill{background:rgba(201,168,76,.15);border:1px solid rgba(201,168,76,.3);color:var(--or-l);padding:5px 14px;border-radius:14px;font-family:'Cinzel',serif;font-size:15px;font-weight:700;letter-spacing:.06em}
 .cb-pill.g{background:rgba(45,80,22,.3);border-color:rgba(45,80,22,.5);color:#90c050}
@@ -437,6 +437,15 @@ body.ar #lang-btn{margin-left:0;margin-right:8px}
   body{background:white}
   .pv-col{padding:0}
 }
+/* ── Ajustements demandés ── */
+.doc-hippo{font-size:16px;font-weight:900}
+.doc-datebar [data-i18n="progOfficiel"]{font-size:18px;font-weight:900}
+.hnum,.hnum-bd{background:var(--vert);color:#fff}
+.ht .h-prop{font-size:11.5px;color:#1A0F08;font-weight:800}
+.cl-info-label-inline,.cl-info-item-lbl{font-size:10.5px;font-weight:900!important;color:#5A3E2B}
+.cl-info-item-val,.cl-info-item-val.cl-owner{font-size:12.5px;font-weight:900!important;color:#1A0F08}
+.cl-agesex{font-size:13px;font-weight:900;color:#1A0F08}
+.cl-rank-ar{font-size:15px;font-weight:800;padding:5px 8px;border-radius:14px;text-align:center;line-height:1.25;max-width:100%}
 </style>
 </head>
 <body>
@@ -490,7 +499,7 @@ body.ar #lang-btn{margin-left:0;margin-right:8px}
           <div class="fg"><label class="fl" data-i18n="lNum">N° course</label><input class="fi" id="f-num" value="1" oninput="upPV()"></div>
           <div class="fg"><label class="fl" data-i18n="lHeure">Heure</label><input class="fi" id="f-heure" value="14:00" oninput="upPV()"></div>
         </div>
-        <div class="fg"><label class="fl" data-i18n="lPrix">Nom du Prix</label><input class="fi" id="f-prix" value="PRIX BESBES" id="f-prix" oninput="upPV()"></div>
+        <div class="fg"><label class="fl" data-i18n="lPrix">Nom du Prix</label><input class="fi" id="f-prix" value="PRIX BESBES" oninput="upPV()"></div>
         <div class="fr">
           <div class="fg"><label class="fl" data-i18n="lDist">Distance (m)</label><input class="fi" id="f-dist" value="1200" oninput="upPV()"></div>
           <div class="fg"><label class="fl" data-i18n="lAlloc">Allocation (DT)</label><input class="fi" id="f-alloc" value="4250" oninput="upPV()"></div>
@@ -565,7 +574,7 @@ body.ar #lang-btn{margin-left:0;margin-right:8px}
     <div class="mtoolbar">
       <span class="mtitle" id="mtitle">Programme officiel — Liste des partants</span>
       <button class="btn btn-gold btn-sm" onclick="expPDF()">📄 PDF</button>
-      <button class="btn btn-out btn-sm" onclick="expPNG()">🖼️ ER</button>
+      <button class="btn btn-out btn-sm" onclick="expPNG()">🖼️ PNG</button>
     </div>
     <div class="mbody">
       <div class="ed-col" id="edcol"><div class="notice" data-i18n="noticeLoad">Chargez le <strong>programme démo</strong> ou importez un fichier Excel.</div></div>
@@ -753,13 +762,13 @@ const I18N = {
     // Card fields
     cNom:'الاسم', cNum:'رقم الظهر', cProp:'المالك', cElev:'المربي',
     cEntr:'المدرب', cJok:'الفارس', cOrig:'الأصول', cPds:'الوزن',
-    cSexe:'الجنس', cRB:'اللون', cAge:'العمر', cCorde:'الحبل', cPerf:'النتائج',
-    cCoul:'ألوان القميص', cIRM:'قناع العين (*)',
-    cCas:'القميص (صورة أو PDF)', btnDel:'🗑️ حذف',
+    cSexe:'الجنس', cRB:'اللون', cAge:'العمر', cCorde:'البوابة', cPerf:'النتائج',
+    cCoul:'وصف الألوان', cIRM:'قناع العين (*)',
+    cCas:'الألوان (صورة أو PDF)', btnDel:'🗑️ حذف',
     // Preview doc
     docProgOff:'البرنامج الرسمي',
-    colCasaque:'الأقمصة', colNum:'ر.', colChev:'الخيول / الملاك',
-    colCorde:'الحبال', colJok:'الفرسان', colPds:'الوزن', colSexe:'ج',
+    colCasaque:'الألوان', colNum:'ع.', colChev:'الخيول / الملاك',
+    colCorde:'البوابة', colJok:'الفرسان', colPds:'الوزن', colSexe:'ج',
     colRB:'اللون', colAge:'العمر', colOrig:'الأصول', colElev:'المربون',
     colEntr:'المدربون', colPerf:'النتائج',
     // Page 2
@@ -768,7 +777,7 @@ const I18N = {
     kg:'كغ',
     cheval:'الحصان', proprio:'المالك', eleveur:'المربي',
     jockey:'الفارس', entraineur:'المدرب', ecart:'الفارق',
-    lNature:'نوع السباق', copier:'نسخ', hCorde:'الحبل', hPds:'الوزن', hTemps:'الزمن', hEcart:'الفارق', hTempsEcart:'الزمن / الفارق', temps:'الزمن',
+    lNature:'نوع السباق', copier:'نسخ', hCorde:'البوابة', hPds:'الوزن', hTemps:'الزمن', hEcart:'الفارق', hTempsEcart:'الزمن / الفارق', temps:'الزمن',
     statut:'الحالة', partant:'مشارك', nonPartant:'غير مشارك',
     p2notice:'<strong>استورد ملف PDF</strong> أو استخدم بيانات الصفحة 1.',
     aucunDonnee:'لا توجد بيانات',
@@ -780,11 +789,11 @@ const I18N = {
     courseLabel:'السباق', chevauxLabel:'خيول',
     courseNum:'السباق رقم', distM:'م',
     arabianSeries:'سلسلة الخيول العربية الأصيلة',
-    footerDoc:'جمعية سباقات الخيل — ميدان قصر سعيد',
+    footerDoc:'شركة سباقات الخيل — ميدان قصر سعيد',
     npBlock:'🚫 غير المشاركين',
     rankEr:'', rankEme:'',
     courseLine:(num,prix,dist)=>`السباق ${num} — جائزة ${prix} — ${dist}م`,
-    nLbl:'رقم ', mUnit:'م', dt:'دينار', total:'المجموع',
+    nLbl:'ع.', mUnit:'م', dt:'دينار', total:'المجموع',
     courseHd:(n)=>`السباق ${n}`, edHd:(n,k)=>`السباق ${n} — ${k} خيول`,
     irmNote:'← (*) يظهر أمام الاسم', noHorse:'لا توجد خيول.', badge:(n)=>n+' سباقات',
     noticeLoad:'حمّل <strong>البرنامج التجريبي</strong> أو استورد ملف Excel.',
@@ -798,7 +807,7 @@ function t(key){ return (I18N[LANG]||I18N.fr)[key] || I18N.fr[key] || key; }
 // Les données restent en français en mémoire ; l'arabe est calculé à l'affichage.
 // En mode arabe, toute correction saisie dans une fiche est mémorisée dans h._ar.
 // ═══════════════════════════════════════════════
-const AR_WORDS={MED:'محمد',MOHAMED:'محمد',MOHAMMED:'محمد',HARAS:'مزرعة',ECURIE:'إسطبل',SOCIETE:'جمعية',COURSES:'سباقات',
+const AR_WORDS={MED:'محمد',MOHAMED:'محمد',MOHAMMED:'محمد',HARAS:'مزرعة',ECURIE:'إسطبل',SOCIETE:'شركة',COURSES:'سباقات',
  HIPPODROME:'ميدان',KASSAR:'قصر',SAID:'سعيد',PRIX:'جائزة',ET:'و',DU:'دو',DE:'دو',DES:'دي',BEN:'بن',ABDEL:'عبد',
  DIMANCHE:'الأحد',LUNDI:'الاثنين',MARDI:'الثلاثاء',MERCREDI:'الأربعاء',JEUDI:'الخميس',VENDREDI:'الجمعة',SAMEDI:'السبت',
  JANVIER:'جانفي',FEVRIER:'فيفري',MARS:'مارس',AVRIL:'أفريل',MAI:'ماي',JUIN:'جوان',JUILLET:'جويلية',AOUT:'أوت',
@@ -827,12 +836,121 @@ function arWord(u){
   }
   return o;
 }
-const AR_PHR={'SOCIETE DES COURSES':'جمعية سباقات الخيل','SOCIETE DES COURSES HIPPIQUES':'جمعية سباقات الخيل',
+const AR_PHR={'SOCIETE DES COURSES':'شركة سباقات الخيل','SOCIETE DES COURSES HIPPIQUES':'شركة سباقات الخيل',
  'HIPPODROME DE KASSAR-SAID':'ميدان قصر سعيد','HIPPODROME DE KASSAR SAID':'ميدان قصر سعيد','PROGRAMME OFFICIEL':'البرنامج الرسمي'};
+// Glossaire vérifiable : noms et prix écrits à la main (à corriger ici si besoin)
+const AR_NAMES_RAW={
+ "M.BEN AYED": "م. بن عياد",
+ "HASSEN SELMI": "حسان السالمي",
+ "GHASSEN MHENNI": "غسان مهني",
+ "WALID BAHLOUL": "وليد بهلول",
+ "HARAS AGROLUX": "مزرعة أغرولوكس",
+ "ABDELKAOUI NACER": "ناصر عبد الكاوي",
+ "MED GASMI": "محمد القاسمي",
+ "HARAS MEDDEB": "مزرعة المؤدب",
+ "MEHDI AMAARI": "مهدي العماري",
+ "IMED TRABELSI": "عماد الطرابلسي",
+ "ALI BOUZOUMITA": "علي بوزميطة",
+ "WALID TAIEB": "وليد الطيب",
+ "HARAS AL OMAR": "مزرعة العمر",
+ "HS.AH. ESSAIED": "مزرعة أح. السعيد",
+ "NAILI ABDALLAH": "عبد الله النايلي",
+ "KHALED KOBBI": "خالد القبي",
+ "MED ZETRINI": "محمد الزتريني",
+ "NABIL EL HASNY": "نبيل الحسني",
+ "MED BEN AMRI": "محمد بن عمري",
+ "SYLVIANE FABRY": "سيلفيان فابري",
+ "FATHI FOURATI": "فتحي الفراتي",
+ "HANNIBAL STUD": "مزرعة حنبعل",
+ "A.KEN. M'HIRSI": "أ. كن. المهيرصي",
+ "MED S. FELHI": "محمد ص. الفالحي",
+ "MED ALI MILADI": "محمد علي الميلادي",
+ "MED ABID": "محمد عبيد",
+ "YAICH MED": "محمد يعيش",
+ "SAMIR GUIDARA": "سمير قيدارة",
+ "FATHI SOUISSI": "فتحي السويسي",
+ "OMRAN ZALLEG": "عمران الزلاق",
+ "KHALIL MALLAK": "خليل الملاك",
+ "ECURIE EL GHABRI": "إسطبل الغابري",
+ "ABDELAZIZ M'CHALA": "عبد العزيز مشالة",
+ "HARAS BEN TOUNES": "مزرعة بن تونس",
+ "KARIM GHABRI": "كريم الغابري",
+ "HAFEDH SLIMANI": "حافظ السليماني",
+ "MED ATTIA": "محمد عطية",
+ "HS. GANTOURIA": "مزرعة القنطورية",
+ "JIHED SAKKAH": "جهاد السقا",
+ "SAMI SAIDI": "سامي السعيدي",
+ "HARAS ETTEJ": "مزرعة التاج",
+ "AZEM MOKHTAR": "مختار عزام",
+ "ALI AKROUT": "علي العكروت",
+ "HS.OTHMAN RAJHI": "مزرعة عثمان الراجحي",
+ "GHANMI HATEM": "حاتم الغانمي",
+ "HAM.MIRAOUI": "حم. الميراوي",
+ "MOU.MECHI": "مو. الماشي",
+ "MED NEFZI": "محمد النفزي",
+ "MED EL HOUCH": "محمد الحوش",
+ "AD.ESSAHAL": "عد. الساحل",
+ "S.FERCHICHI": "س. الفرشيشي",
+ "AM.MARZOUGUI": "أم. المرزوقي",
+ "A.ZOUAIDI": "أ. الزوايدي",
+ "AZ.TARCHOUN": "عز. طرشون",
+ "E.MAGHRAOUI": "إ. المغراوي",
+ "HAY. HASSINE": "هي. حسين",
+ "F.T.MAHFOUDH": "ف. ت. محفوظ",
+ "L.SLEIMI": "ل. السليمي",
+ "MOUHIB MELLITI": "مهيب المليتي",
+ "AY.GHABRI": "أي. الغابري",
+ "M.A.BOUCHNIBA": "م. أ. بوشنيبة",
+ "CHAHINE MANI": "شاهين ماني",
+ "AN.ALWEN": "أن. علوان",
+ "YA.LEMDIHIN": "يا. لمديهن",
+ "W.BERAJEH": "و. براجح",
+ "M.AM ALLAGUI": "م. أم. العلاقي",
+ "YA.LAAWAY": "يا. العواي",
+ "MA.ETTOUMI": "ما. التومي",
+ "AYMEN NEFZI": "أيمن النفزي",
+ "KARIM JAFFELI": "كريم الجفالي",
+ "JAMEL BRIK": "جمال بريك",
+ "BLH.HASNY": "بلح. الحسني",
+ "DHAOU BRIK": "ضو بريك",
+ "NASSIM ALIBI": "نسيم العليبي",
+ "MED HAJERI": "محمد الهاجري",
+ "S.BEJAOUI": "س. البجاوي",
+ "SAHBI RAJHI": "الصحبي الراجحي",
+ "ZIED RAJHI": "زياد الراجحي",
+ "A.B.JAAFAR": "أ. بن جعفر",
+ "Y. GHABRI": "ي. الغابري",
+ "NIZAR GHABRI": "نزار الغابري",
+ "AY.JABERI": "أي. الجابري",
+ "FAOUZI ALIBI": "فوزي العليبي",
+ "SABRI GUESMI": "صبري القاسمي",
+ "AK. BEN ALI": "أك. بن علي",
+ "MOUR.GHABRI": "مر. الغابري",
+ "HAMZA RAJHI": "حمزة الراجحي",
+ "AN. MSALLAM": "أن. مسلم",
+ "S.BOUCHNAK": "س. بوشناق",
+ "MED.S.FELHI": "محمد ص. الفالحي",
+ "AH. AMDOUNI": "أح. العمدوني",
+ "MT.GHORGHARE": "مت. غرغار",
+ "J.P.MELLOUL": "ج. ب. ملول",
+ "BESBES": "البسباس",
+ "OUNCHOUDA": "أنشودة",
+ "MEXICO": "المكسيك",
+ "ZOUHEIR": "زهير",
+ "IEZZI": "إيزي",
+ "MONDINO": "موندينو",
+ "FARDJALA": "فرجالة"
+};
+const arKey=v=>String(v).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase().replace(/[^A-Z0-9]/g,'');
+const AR_NAMES=Object.fromEntries(Object.entries(AR_NAMES_RAW).map(([k,v])=>[arKey(k),v]));
+const AR_ORD=['الأول','الثاني','الثالث','الرابع','الخامس','السادس','السابع','الثامن','التاسع','العاشر','الحادي عشر','الثاني عشر','الثالث عشر','الرابع عشر','الخامس عشر','السادس عشر','السابع عشر','الثامن عشر','التاسع عشر','العشرون'];
 function arText(str){
   if(str===null||str===undefined||str==='')return '';
   const key=String(str).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase().replace(/\s+/g,' ').trim();
   if(AR_PHR[key])return AR_PHR[key];
+  if(AR_NAMES[arKey(str)])return AR_NAMES[arKey(str)];
+  const px=String(str).match(/^\s*PRIX\s+(.+)$/i);
+  if(px&&AR_NAMES[arKey(px[1])])return 'جائزة '+AR_NAMES[arKey(px[1])];
   const parts=String(str).normalize('NFD').replace(/[\u0300-\u036f]/g,'').match(/[A-Za-z]+|[^A-Za-z]+/g)||[];
   let o='',join=false;
   parts.forEach(p=>{
@@ -847,15 +965,27 @@ function arText(str){
   });
   return o.replace(/['’]/g,'');
 }
+const AR_PS='من الخيول العربية الأصيلة', AR_NW='لم يسبق لها';
+const AR_COND=[
+ ["Pour poulains de 3 ans de Pur Sang Arabe n'ayant pas gagné une course de groupes ni 5.500DT — Poids 56kg",'للمهور البالغة 3 سنوات من الخيول العربية الأصيلة التي لم يسبق لها الفوز بسباق مجموعات ولا بمبلغ 5.500 دينار — الوزن 56 كغ'],
+ ["Pour pouliches de 3 ans de Pur Sang Arabe n'ayant pas gagné une course de groupes ni 5.500DT — Poids 54kg",'للمهرات البالغة 3 سنوات من الخيول العربية الأصيلة التي لم يسبق لها الفوز بسباق مجموعات ولا بمبلغ 5.500 دينار — الوزن 54 كغ'],
+ ["Pour chevaux de 4 ans & plus de Pur Sang Anglais nés & élevés en Tunisie n'ayant pas gagné",'للخيول الإنجليزية الأصيلة البالغة 4 سنوات فما فوق، المولودة والمرباة في تونس، التي لم يسبق لها الفوز'],
+ ["Pour chevaux de 4 ans & plus de Pur Sang Arabe n'ayant pas gagné une course de G1 ou G2 depuis le 01/01/2025 ni 8.500DT",'للخيول العربية الأصيلة البالغة 4 سنوات فما فوق التي لم تفز بسباق من المجموعة 1 أو 2 منذ 01/01/2025 ولا بمبلغ 8.500 دينار'],
+ ["Pour poulains et pouliches de 3 ans de Pur Sang Arabe (Réservé) n'ayant pas gagné",'للمهور والمهرات البالغة 3 سنوات من الخيول العربية الأصيلة (سباق مخصص) التي لم يسبق لها الفوز'],
+ ["Pour poulains et pouliches de 3 ans de Pur Sang Anglais nés & élevés en Tunisie n'ayant pas gagné",'للمهور والمهرات الإنجليزية الأصيلة البالغة 3 سنوات، المولودة والمرباة في تونس، التي لم يسبق لها الفوز'],
+ ["Pour poulains et pouliches de 4 ans de Pur Sang Arabe n'ayant pas gagné 3.000DT — Poids 56kg",'للمهور والمهرات البالغة 4 سنوات من الخيول العربية الأصيلة التي لم يسبق لها الفوز بمبلغ 3.000 دينار — الوزن 56 كغ']
+];
 function arCond(c){
   if(!c)return '';
+  const k=arKey(c), hit=AR_COND.find(x=>arKey(x[0])===k);
+  if(hit)return hit[1];
   let s=String(c);
-  [[/Pour poulains et pouliches/i,'للمهور والمهرات'],[/Pour poulains/i,'للمهور'],[/Pour pouliches/i,'للمهرات'],
-   [/Pour chevaux/i,'للخيول'],[/Pour juments/i,'للأفراس'],[/\bde (\d+) ans\b/gi,'بعمر $1 سنوات'],
-   [/\bde Pur Sang Arabe\b/i,'من فصيلة العربي الأصيل'],[/\bPur Sang Arabe\b/i,'العربي الأصيل'],
-   [/n['’]ayant pas gagné une course de groupes? ni ([\d.,\s]+?)\s*DT/i,'التي لم تفز بسباق مجموعات ولا بمبلغ $1 دينار'],
-   [/n['’]ayant pas gagné ([\d.,\s]+?)\s*DT/i,'التي لم تفز بمبلغ $1 دينار'],
-   [/Poids\s*(\d+(?:[.,]\d+)?)\s*kg/i,'الوزن $1 كغ'],[/\bet\b/gi,'و']
+  [[/Pour poulains et pouliches/i,'للمهور والمهرات'],[/Pour poulains/i,'للمهور'],[/Pour pouliches/i,'للمهرات'],[/Pour chevaux/i,'للخيول'],[/Pour juments/i,'للأفراس'],
+   [/\bde (\d+) ans\b/gi,'البالغة $1 سنوات'],[/(&|et) plus\b/gi,'فما فوق'],
+   [/de Pur[ -]Sang Arabe/i,'من الخيول العربية الأصيلة'],[/de Pur[ -]Sang Anglais/i,'من الخيول الإنجليزية الأصيلة'],
+   [/n[ée]s (&|et) [ée]lev[ée]s en Tunisie/i,'المولودة والمرباة في تونس'],[/\(R[ée]serv[ée]\)/i,'(سباق مخصص)'],
+   [/n['’]ayant pas gagn[ée]/i,'التي لم تفز'],[/une course de groupes?/i,'بسباق مجموعات'],[/une course de G1 ou G2/i,'بسباق من المجموعة 1 أو 2'],
+   [/depuis le/i,'منذ'],[/\bni\b/gi,'ولا'],[/([\d.]+)\s*DT\b/gi,'$1 دينار'],[/Poids\s*(\d+(?:[.,]\d+)?)\s*kg/i,'الوزن $1 كغ'],[/\bet\b/gi,'و']
   ].forEach(r=>{s=s.replace(r[0],r[1])});
   return arText(s);
 }
@@ -867,7 +997,7 @@ function arJournee(s){
 const AR_S={M:'ذ',F:'أ'};
 const AR_RB={B:'كميت',AL:'أشقر',GR:'أشهب','G.R.':'أشهب','B.B.':'كميت داكن',BB:'كميت داكن',NO:'أدهم',N:'أدهم'};
 // Noms propres : restent en français même en mode arabe (isolés pour éviter l'inversion bidi)
-const KEEP_FR=['nom','prop','elev','entr','jok','orig'];
+const KEEP_FR=['nom','orig'];
 function X(h,f){
   if(LANG!=='ar')return h[f]||'';
   if(KEEP_FR.includes(f))return h[f]?'\u2066'+h[f]+'\u2069':'';
@@ -892,7 +1022,7 @@ function toastAr(m){
    [/Aucune donnée en Page 1/,'⚠️ لا توجد بيانات في الصفحة 1'],[/Aucun classement/,'⚠️ لا يوجد ترتيب'],
    [/PDF classement exporté \(Top 7\)/,'✅ تم تصدير PDF الترتيب (أفضل 7)'],[/PDF exporté avec données embarquées/,'✅ تم تصدير PDF مع البيانات'],
    [/PNG exporté/,'✅ تم تصدير PNG'],[/Format non reconnu — programme intégré chargé/,'⚠️ صيغة غير معروفة — تم تحميل البرنامج المدمج'],
-   [/PDF → casaque OK/,'✅ تم تحويل PDF إلى قميص'],[/Erreur/,'❌ خطأ']];
+   [/PDF → casaque OK/,'✅ تم تحويل PDF إلى صورة الألوان'],[/Erreur/,'❌ خطأ']];
   for(const r of R)if(r[0].test(m))return m.replace(r[0],r[1]);
   return m;
 }
@@ -1483,6 +1613,7 @@ function refreshClLogo(){
 // ═══════════════════════
 function pchips(str){
   if(!str)return'';
+  if(LANG==='ar'&&/^\s*I\s*N\s*E\s*D[\s.]*$/i.test(str))return'<span class="pc pci" style="width:auto;padding:0 5px">جديد</span>';
   return str.split(/\s+/).map(p=>{
     const v=p.trim().toLowerCase();
     if(!v||v==='.')return`<span class="pc pcd">·</span>`;
@@ -1534,7 +1665,7 @@ function upPV(){
     rows+=`<tr>
       <td class="c">${cas}</td>
       <td class="c"><div class="hnum-bd">${h.num}</div></td>
-      <td style="min-width:104px"><strong style="font-family:Cinzel,serif;font-size:10.5px">${X(h,'nom')}${h.irm?' <span class="irm-marker" style="color:#c0392b;font-weight:900">(*)</span>':''}${h.e?'<span class="e-marker">E</span>':''}</strong><br><span style="font-size:9px;color:#1A0F08;font-weight:800">${X(h,'prop')}</span></td>
+      <td style="min-width:124px"><strong style="font-family:Cinzel,serif;font-size:10.5px">${X(h,'nom')}${h.irm?' <span class="irm-marker" style="color:#c0392b;font-weight:900">(*)</span>':''}${h.e?'<span class="e-marker">E</span>':''}</strong><br><span class="h-prop">${X(h,'prop')}</span></td>
       <td class="c"><div class="corde-bd">${h.corde||''}</div></td>
       <td style="font-size:10px;max-width:78px">${X(h,'jok')}</td>
       <td class="c">${h.pds||''}</td>
@@ -1880,6 +2011,8 @@ function exportCols(h){
 }
 
 const pdsHtml=h=>(h.pds!==undefined&&h.pds!==null&&h.pds!=='')?`${h.pds}<small>${t('kg')}</small>`:'—';
+// Âge + sexe collés : « 3M »
+const ageSex=h=>{const a=h.age||'',x=X(h,'s')||'';return a||x?`\u2066${a}${LANG==='ar'?' ':''}${x}\u2069`:''};
 function buildClRows(pt, allRows){
   const ords=['1','2','3','4','5','6','7','8','9','10','11','12','13','14','15'];
   const sups=Array.from({length:15},(_,i)=>i===0?t('rankEr'):t('rankEme'));
@@ -1890,15 +2023,15 @@ function buildClRows(pt, allRows){
     const gapTxt=h._gap||'';
     const dash='<span class="cl-empty">—</span>';
     const hasCorde=h.corde!==undefined&&h.corde!==null&&h.corde!=='';
-    const origPart = h.orig ? ` <span class="cl-info-orig">( ${X(h,'orig')} )</span>` : '';
+    const origPart = (h.orig ? ` <span class="cl-info-orig">( ${X(h,'orig')} )</span>` : '') + (ageSex(h) ? ` <span class="cl-agesex">${ageSex(h)}</span>` : '');
     const propPart = h.prop ? `<span class="cl-info-item-lbl">${t('proprio')} :</span><span class="cl-info-item-val cl-owner">${X(h,'prop')}</span>` : '';
     const elevPart = h.elev ? `<span class="cl-info-sep">/</span><span class="cl-info-item-lbl">${t('eleveur')} :</span><span class="cl-info-item-val">${X(h,'elev')}</span>` : '';
     const jokPart  = h.jok  ? `<span class="cl-info-item-lbl">${t('jockey')} :</span><span class="cl-info-item-val">${X(h,'jok')}</span>` : '';
     const entrPart = h.entr ? `<span class="cl-info-sep">/</span><span class="cl-info-item-lbl">${t('entraineur')} :</span><span class="cl-info-item-val">${X(h,'entr')}</span>` : '';
     rows+=`<div class="cl-row${!allRows&&i>=5?' cl-row-hidden':''}">
       <div class="cl-rank-col">
-        <div class="cl-medal ${medalClass[i]}">${ords[i]}</div>
-        <span class="cl-rank-sup">${sups[i]}</span>
+        ${LANG==='ar'?`<div class="cl-rank-ar ${medalClass[i]||'cl-medal-o'}">${AR_ORD[i]||i+1}</div>`:`<div class="cl-medal ${medalClass[i]||'cl-medal-o'}">${i+1}</div>
+        <span class="cl-rank-sup">${t(i===0?'rankEr':'rankEme')}</span>`}
       </div>
       <div class="cl-cas-col">${cas}</div>
       <div class="cl-info-col">
@@ -1973,22 +2106,22 @@ function buildExportPreview(c,pt,np){
       ?`<img src="${h.cas}" style="width:60px;height:60px;object-fit:contain;border-radius:4px;border:1px solid #d4c090;background:#f5edd8">`
       :`<div style="width:60px;height:60px;background:#f5edd8;border:1.5px dashed #C9A84C;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:24px">🎽</div>`;
     const gapTxt=h._gap||'';
-    const origPart=h.orig?` <span style="color:#9A7A28;font-style:italic;font-size:10px">( ${X(h,'orig')} )</span>`:'';
-    const propLine=h.prop?`<span style="font-size:8px;color:#9A7A28;letter-spacing:.08em;text-transform:uppercase;font-weight:700">${t('proprio')} :</span> <span style="font-size:10px;color:#1A0F08;font-weight:700">${X(h,'prop')}</span>`:'';
-    const elevLine=h.elev?` <span style="color:#9A7A28;font-weight:700;margin:0 3px">/</span> <span style="font-size:8px;color:#9A7A28;letter-spacing:.08em;text-transform:uppercase;font-weight:700">${t('eleveur')} :</span> <span style="font-size:10px;color:#3D2B1F;font-weight:500">${X(h,'elev')}</span>`:'';
-    const jokLine=h.jok?`<span style="font-size:8px;color:#9A7A28;letter-spacing:.08em;text-transform:uppercase;font-weight:700">${t('jockey')} :</span> <span style="font-size:10px;color:#3D2B1F;font-weight:500">${X(h,'jok')}</span>`:'';
-    const entrLine=h.entr?` <span style="color:#9A7A28;font-weight:700;margin:0 3px">/</span> <span style="font-size:8px;color:#9A7A28;letter-spacing:.08em;text-transform:uppercase;font-weight:700">${t('entraineur')} :</span> <span style="font-size:10px;color:#3D2B1F;font-weight:500">${X(h,'entr')}</span>`:'';
+    const origPart=(h.orig?` <span style="color:#9A7A28;font-style:italic;font-size:11px">( ${X(h,'orig')} )</span>`:'')+(ageSex(h)?` <span style="font-size:13px;font-weight:900;color:#1A0F08">${ageSex(h)}</span>`:'');
+    const propLine=h.prop?`<span style="font-size:10.5px;color:#5A3E2B;letter-spacing:.08em;text-transform:uppercase;font-weight:900">${t('proprio')} :</span> <span style="font-size:12.5px;color:#1A0F08;font-weight:900">${X(h,'prop')}</span>`:'';
+    const elevLine=h.elev?` <span style="color:#9A7A28;font-weight:700;margin:0 3px">/</span> <span style="font-size:10.5px;color:#5A3E2B;letter-spacing:.08em;text-transform:uppercase;font-weight:900">${t('eleveur')} :</span> <span style="font-size:12.5px;color:#1A0F08;font-weight:900">${X(h,'elev')}</span>`:'';
+    const jokLine=h.jok?`<span style="font-size:10.5px;color:#5A3E2B;letter-spacing:.08em;text-transform:uppercase;font-weight:900">${t('jockey')} :</span> <span style="font-size:12.5px;color:#1A0F08;font-weight:900">${X(h,'jok')}</span>`:'';
+    const entrLine=h.entr?` <span style="color:#9A7A28;font-weight:700;margin:0 3px">/</span> <span style="font-size:10.5px;color:#5A3E2B;letter-spacing:.08em;text-transform:uppercase;font-weight:900">${t('entraineur')} :</span> <span style="font-size:12.5px;color:#1A0F08;font-weight:900">${X(h,'entr')}</span>`:'';
 
     rowsHtml+=`
     <div style="display:flex;align-items:stretch;border-bottom:1px solid #e8dfc8;background:${bg};min-height:88px">
       <div style="width:74px;min-width:74px;display:flex;align-items:center;justify-content:center;flex-direction:column;padding:10px 6px;border-right:3px solid #C9A84C;background:linear-gradient(180deg,#fdf3d8,#f9edd0);gap:3px">
-        <div style="width:38px;height:38px;border-radius:50%;background:${medal[i]};color:${medalTxt[i]};font-family:Cinzel,serif;font-size:17px;font-weight:900;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(0,0,0,.2)">${ords[i]}</div>
-        <span style="font-family:Cinzel,serif;font-size:10px;font-weight:600;color:#7A5A3A">${sups[i]}</span>
+        ${LANG==='ar'?`<div style="font-size:15px;font-weight:800;padding:5px 8px;border-radius:14px;text-align:center;line-height:1.25;background:${medal[i]};color:${medalTxt[i]}">${AR_ORD[i]}</div>`:`<div style="width:38px;height:38px;border-radius:50%;background:${medal[i]};color:${medalTxt[i]};font-family:Cinzel,serif;font-size:17px;font-weight:900;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(0,0,0,.2)">${ords[i]}</div>
+        <span style="font-family:Cinzel,serif;font-size:10px;font-weight:600;color:#7A5A3A">${sups[i]}</span>`}
       </div>
       <div style="width:80px;min-width:80px;display:flex;align-items:center;justify-content:center;padding:8px 6px;border-right:1px solid #e8dfc8">${cas}</div>
       <div style="flex:1;padding:10px 16px;display:flex;flex-direction:column;justify-content:center;gap:4px">
         <div style="display:flex;align-items:baseline;gap:6px;flex-wrap:wrap">
-          <span style="font-size:9px;color:#9A7A50;letter-spacing:.1em;text-transform:uppercase;font-weight:600">${t('cheval')} :</span>
+          <span style="font-size:10.5px;color:#5A3E2B;letter-spacing:.1em;text-transform:uppercase;font-weight:900">${t('cheval')} :</span>
           <span style="font-size:11px;color:#7A5A20;font-weight:700">${t('nLbl')}${h.num}</span>
           <span style="font-family:Cinzel,serif;font-size:16px;font-weight:900;color:#1A0F08;letter-spacing:.02em">${X(h,'nom')}</span>${origPart}
         </div>
@@ -2264,6 +2397,191 @@ window.onload=()=>{
   pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
   loadDemo();
 };
+</script>
+<style>
+:focus-visible{outline:2px solid var(--or-l);outline-offset:2px}
+#save-st{font-size:11px;color:var(--txt-m)}
+.mv{min-width:32px;min-height:32px;background:var(--surf);border:1px solid var(--bdr);color:var(--or);border-radius:4px;cursor:pointer}
+.mv:disabled{opacity:.3;cursor:default}
+.warn{margin:8px 10px;padding:8px 10px;border:1px solid var(--or);border-radius:5px;font-size:11.5px;color:var(--or-l)}
+#undo{position:fixed;bottom:22px;left:22px;z-index:9999}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(max-width:900px){
+ #topbar{flex-wrap:wrap;height:auto;min-height:52px;position:static}
+ .nav-sep,.tb-badge,.tb-brand{display:none}
+ .page{height:auto}#page1.active{flex-direction:column}
+ .sidebar{width:100%;min-width:0;max-height:45vh}
+ .mbody{flex-direction:column}.ed-col{width:100%;min-width:0;max-height:60vh}
+ .pv-col{padding:10px;overflow:auto}#pvdoc{min-width:900px}
+}
+</style>
+<script>
+(()=>{
+const KEY='rm-kassar-v1', $=id=>document.getElementById(id);
+const L=(fr,ar)=>LANG==='ar'?ar:fr;
+
+// Données importées : retirer les chevrons avant tout affichage HTML
+const clean=o=>{for(const k in o){const v=o[k];if(typeof v==='string')o[k]=v.replace(/[<>]/g,'');else if(v&&typeof v==='object')clean(v)}};
+const sc=setupCourses;setupCourses=()=>{clean(AC);sc()};
+const s2=setupP2;setupP2=()=>{clean(P2C);s2()};
+
+// Saisie en arabe : ne jamais écraser la valeur française
+const sh=sH;sH=(i,f,v)=>{
+  const h=AC[AI].chevaux[i];
+  if(['prop','elev','entr','jok','s','rb'].includes(f)){
+    if(LANG==='ar'){(h._ar=h._ar||{})[f]=v;upPV();return}
+    if(h._ar)delete h._ar[f];
+  }
+  sh(i,f,v);
+};
+
+// Numéros et places en double
+function check(){
+  const c=AC[AI],ec=$('edcol');let w=$('dup');
+  const d=f=>c?[...new Set(c.chevaux.map(h=>String(h[f]||'')).filter((v,i,a)=>v&&a.indexOf(v)!==i))]:[];
+  const m=[];
+  if(d('num').length)m.push(L('N° en double : ','أرقام مكررة: ')+d('num').join(', '));
+  if(d('corde').length)m.push(L('Corde en double : ','بوابة مكررة: ')+d('corde').join(', '));
+  if(!m.length){if(w)w.remove();return}
+  if(!w){w=document.createElement('div');w.id='dup';w.className='warn';w.setAttribute('role','alert');ec.prepend(w)}
+  const txt='⚠️ '+m.join(' · ');if(w.textContent!==txt)w.textContent=txt;
+}
+
+// Suppression annulable
+const rm=remH;remH=i=>{
+  const c=AC[AI],h=c.chevaux[i];rm(i);
+  $('undo')?.remove();
+  const b=document.createElement('button');b.id='undo';b.className='btn btn-gold';
+  b.textContent=L('↩ Annuler la suppression de ','↩ التراجع عن حذف ')+h.nom;
+  b.onclick=()=>{c.chevaux.splice(i,0,h);b.remove();renderEd();upPV()};
+  document.body.appendChild(b);setTimeout(()=>b.remove(),8000);
+};
+
+// Classement sans glisser-déposer (tactile et clavier)
+const mk=mkClItem;mkClItem=(h,rank,c)=>{
+  const li=mk(h,rank,c),n=c.chevaux.filter(x=>x._st!=='np').length;
+  [['▲',-1,L('Monter','أعلى')],['▼',1,L('Descendre','أسفل')]].forEach(([s,d,lbl])=>{
+    const b=document.createElement('button');b.type='button';b.className='mv';b.textContent=s;
+    b.setAttribute('aria-label',lbl+' '+h.nom);b.disabled=rank+d<1||rank+d>n;
+    b.onclick=()=>{
+      const l=li.parentNode,o=d<0?li.previousElementSibling:li.nextElementSibling;
+      l.insertBefore(li,d<0?o:o.nextSibling);rebRanks(c);loadP2C();
+    };
+    li.appendChild(b);
+  });
+  return li;
+};
+
+// Exports : message clair si une bibliothèque manque (hors connexion)
+const guard=fn=>(...a)=>{
+  if(!window.html2canvas||!window.jspdf){toast(L('⚠️ Export indisponible : connectez-vous à Internet puis rechargez','⚠️ التصدير غير متاح: اتصل بالإنترنت ثم أعد التحميل'));return}
+  return fn(...a);
+};
+expPDF=guard(expPDF);expPNG=guard(expPNG);expClPNG=guard(expClPNG);expClPDF=guard(expClPDF);
+
+// Sauvegarde automatique
+const bar=document.querySelector('.tb-right');
+const st=document.createElement('span');st.id='save-st';st.setAttribute('aria-live','polite');
+const nw=document.createElement('button');nw.className='btn btn-out btn-sm';
+bar.prepend(st,nw);
+let last='',off=false,armed=0;
+function save(){
+  check();
+  nw.textContent=armed?L('Confirmer l’effacement ?','تأكيد المسح؟'):L('Nouveau','جديد');
+  document.querySelectorAll('.ntab,.dz,.hcard-hd,.logo-box').forEach(e=>{e.tabIndex=0;e.setAttribute('role','button')});
+  if(off||!AC.length)return;
+  saveFormToAC();
+  const val=id=>$(id).value;
+  const data=JSON.stringify({courses:AC,AI,P2C,P2I,LANG,logo:LOGO,partner:PARTNER,sponsors:SPONSORS,
+    opts:{partner:SHOW_PARTNER,pcol:PARTNER_COLOR,sp:SHOW_SP},
+    meta:{title:val('f-title'),hippo:val('f-hippo'),journee:val('f-journee'),date:val('f-date')}});
+  if(data===last)return;
+  try{localStorage.setItem(KEY,data);last=data;st.textContent=L('✓ Enregistré','✓ تم الحفظ')}
+  catch(e){st.textContent=L('⚠️ Non enregistré : exportez le PDF','⚠️ لم يُحفظ: صدّر ملف PDF')}
+}
+nw.onclick=()=>{
+  if(!armed){armed=setTimeout(()=>{armed=0},4000);save();return}
+  off=true;try{localStorage.removeItem(KEY)}catch(e){}location.reload();
+};
+document.addEventListener('keydown',e=>{
+  if((e.key==='Enter'||e.key===' ')&&e.target.matches('[role=button]:not(button)')){e.preventDefault();e.target.click()}
+});
+try{
+  const d=JSON.parse(localStorage.getItem(KEY)||'null');
+  if(d&&d.courses?.length){
+    p1Loaded(d);AI=d.AI||0;setupCourses();
+    if(d.P2C?.length){P2C=d.P2C;setupP2();$('p2sel').value=d.P2I||0;loadP2C()}
+    if(d.LANG==='ar')toggleLang();
+    toast(L('✅ Travail précédent restauré','✅ تمت استعادة العمل السابق'));
+  }
+}catch(e){}
+save();setInterval(save,1500);addEventListener('pagehide',save);
+})();
+</script>
+<style>
+#sty{position:fixed;top:56px;right:10px;z-index:9998;width:250px;padding:14px;background:var(--surf);border:1px solid var(--or);border-radius:8px;box-shadow:0 8px 30px #0008;color:var(--or-l);font-size:13px}
+#sty[hidden]{display:none}
+#sty label{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:9px 0}
+#sty input[type=range]{width:120px}#sty button{margin:4px 4px 0 0}
+</style>
+<script>
+(()=>{
+const KEY='rm-style-v1',$=id=>document.getElementById(id),BASE={size:100};
+let T={...BASE};try{T={...BASE,...JSON.parse(localStorage.getItem(KEY))}}catch(e){}
+const DEF={text:'#1a0f08',page:'#f5ecd7',band:'#2d5016',head:'#3d2b1f'};
+const PRESETS={'Bleu':{text:'#10233f',page:'#eef4fb',band:'#1f4e79',head:'#14283f'},
+ 'Bordeaux':{text:'#2a0c10',page:'#fbf1ee',band:'#7a1f2b',head:'#3b1218'},
+ 'Contraste':{text:'#000000',page:'#ffffff',band:'#004d1a',head:'#000000'}};
+const PROPS=['color','background-color','background-image','font-size'];
+const rgb=s=>{const m=s.match(/rgba?\(([^)]+)\)/);if(!m)return null;const[r,g,b,a=1]=m[1].split(',').map(Number);return a<.5?null:{r,g,b,l:(.299*r+.587*g+.114*b)/255}};
+const mix=h=>'#'+[1,3,5].map(i=>Math.round((parseInt(h.substr(i,2),16)+255)/2).toString(16).padStart(2,'0')).join('');
+function paint(root){
+  if(!root)return;
+  const els=[root,...root.querySelectorAll('*')];
+  els.forEach(e=>{if(e._o){e._o.forEach(([p,v,i])=>v?e.style.setProperty(p,v,i):e.style.removeProperty(p));delete e._o}});
+  // Tout lire avant d'écrire : les tailles héritées ne se cumulent pas
+  els.map(e=>{const c=getComputedStyle(e);return[e,rgb(c.color),rgb(c.backgroundColor)||rgb(c.backgroundImage),parseFloat(c.fontSize)]})
+  .forEach(([e,fg,bg,fs])=>{
+    const set={};
+    if(T.size!==100)set['font-size']=(fs*T.size/100)+'px';
+    if(fg&&T.text&&fg.l<.45)set.color=T.text;
+    if(bg&&!e.matches('.pc,.cl-medal,.cl-rank-ar')){
+      let c=null;
+      if(bg.l>.85)c=T.page&&(bg.l>.97?mix(T.page):T.page);
+      else if(bg.l<.4&&bg.g>bg.r&&bg.g>bg.b)c=T.band;
+      else if(bg.l<.35&&bg.r>bg.g&&bg.g>=bg.b)c=T.head;
+      if(c){set['background-color']=c;set['background-image']='none'}
+    }
+    if(!Object.keys(set).length)return;
+    e._o=PROPS.map(p=>[p,e.style.getPropertyValue(p),e.style.getPropertyPriority(p)]);
+    for(const p in set)e.style.setProperty(p,set[p],'important');
+  });
+}
+const all=()=>['pvdoc','cl-pv'].forEach(id=>paint($(id)));
+let wait;const later=()=>{clearTimeout(wait);wait=setTimeout(all,30)};
+['pvdoc','cl-pv'].forEach(id=>$(id)&&new MutationObserver(later).observe($(id),{childList:true,subtree:true}));
+const build=buildExportPreview;buildExportPreview=(...a)=>{const el=build(...a);paint(el);return el};
+
+const pan=document.createElement('div');pan.id='sty';pan.hidden=true;pan.setAttribute('role','dialog');
+const btn=document.createElement('button');btn.className='btn btn-out btn-sm';
+document.querySelector('.tb-right').prepend(btn);
+const store=()=>{try{localStorage.setItem(KEY,JSON.stringify(T))}catch(e){}};
+function draw(){
+  const L=(f,a)=>LANG==='ar'?a:f;
+  btn.textContent='🎨 '+L('Apparence','المظهر');
+  pan.innerHTML='<b>'+L('Apparence du document','مظهر الوثيقة')+'</b>'
+  +`<label>${L('Taille du texte','حجم الخط')} <output>${T.size}%</output></label><input type="range" data-k="size" min="80" max="140" step="5" value="${T.size}" aria-label="${L('Taille du texte','حجم الخط')}">`
+  +[['text',L('Couleur du texte','لون الخط')],['page',L('Fond de la page','خلفية الصفحة')],['band',L('Bandeaux verts','الأشرطة الخضراء')],['head',L('En-têtes bruns','العناوين البنية')]]
+   .map(([k,n])=>`<label>${n}<input type="color" data-k="${k}" value="${T[k]||DEF[k]}"></label>`).join('')
+  +Object.keys(PRESETS).map(n=>`<button class="btn btn-out btn-sm" data-p="${n}">${n}</button>`).join('')
+  +`<button class="btn btn-gold btn-sm" data-p="">${L('Couleurs d’origine','الإعدادات الأصلية')}</button>`;
+}
+pan.oninput=e=>{const k=e.target.dataset.k;T[k]=k==='size'?+e.target.value:e.target.value;if(k==='size')pan.querySelector('output').textContent=T.size+'%';store();later()};
+pan.onclick=e=>{const n=e.target.dataset.p;if(n===undefined)return;T=n?{size:T.size,...PRESETS[n]}:{...BASE};store();draw();all()};
+btn.onclick=()=>{draw();pan.hidden=!pan.hidden};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')pan.hidden=true});
+document.body.appendChild(pan);draw();later();
+})();
 </script>
 </body>
 </html>
