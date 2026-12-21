@@ -447,6 +447,26 @@ body.ar #lang-btn{margin-left:0;margin-right:8px}
 .cl-agesex{font-size:13px;font-weight:900;color:#1A0F08}
 .cl-rank-ar{font-size:15px;font-weight:800;padding:5px 8px;border-radius:14px;text-align:center;line-height:1.25;max-width:100%}
 </style>
+<style>
+.cas-prev,.cl-cas,.cl-pv-cas,.hcas,img[src][style*="object-fit:contain;border-radius:4px"],img[src][style*="width:24px;height:24px"]{border:none!important;background:transparent!important;border-radius:0!important;box-shadow:none!important}
+#pdfm{position:fixed;inset:0;z-index:9999;background:rgba(15,10,5,.88);display:flex;flex-direction:column}
+#pdfm[hidden]{display:none}
+#pdfm .bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:12px;background:#2a1d14;color:#f5ecd7;font-size:13px}
+#pdfm select,#pdfm input{margin-inline-start:6px;vertical-align:middle}
+#pdfm .pages{flex:1;overflow:auto;padding:16px;text-align:center}
+#pdfm .pages img{display:block;margin:0 auto 16px;width:min(100%,900px);background:#fff}
+</style>
+<style>
+.btn{border-radius:8px!important;font-weight:700;letter-spacing:.02em;cursor:pointer;transition:filter .15s,transform .1s,box-shadow .15s,background-color .15s}
+.btn-sm{padding:7px 14px!important}
+.btn-gold{background:linear-gradient(180deg,#f0d58c,#c9a84c)!important;color:#2a1a0e!important;border:1px solid #a8862f!important;box-shadow:0 2px 0 #8a6d24}
+.btn-gold:hover{filter:brightness(1.08)}
+.btn-out{background:rgba(201,168,76,.1)!important;border:1px solid var(--bdr-or)!important}
+.btn-out:hover{background:rgba(201,168,76,.24)!important;border-color:#c9a84c!important}
+.btn:active{transform:translateY(2px);box-shadow:none}
+.btn:focus-visible{outline:2px solid #f0d58c;outline-offset:2px}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+</style>
 </head>
 <body>
 
@@ -789,7 +809,7 @@ const I18N = {
     courseLabel:'السباق', chevauxLabel:'خيول',
     courseNum:'السباق رقم', distM:'م',
     arabianSeries:'سلسلة الخيول العربية الأصيلة',
-    footerDoc:'شركة سباقات الخيل — ميدان قصر سعيد',
+    footerDoc:'شركة سباق الخيل — ميدان قصر سعيد',
     npBlock:'🚫 غير المشاركين',
     rankEr:'', rankEme:'',
     courseLine:(num,prix,dist)=>`السباق ${num} — جائزة ${prix} — ${dist}م`,
@@ -807,7 +827,7 @@ function t(key){ return (I18N[LANG]||I18N.fr)[key] || I18N.fr[key] || key; }
 // Les données restent en français en mémoire ; l'arabe est calculé à l'affichage.
 // En mode arabe, toute correction saisie dans une fiche est mémorisée dans h._ar.
 // ═══════════════════════════════════════════════
-const AR_WORDS={MED:'محمد',MOHAMED:'محمد',MOHAMMED:'محمد',HARAS:'مزرعة',ECURIE:'إسطبل',SOCIETE:'شركة',COURSES:'سباقات',
+const AR_WORDS={MED:'محمد',MOHAMED:'محمد',MOHAMMED:'محمد',HARAS:'مزرعة',ECURIE:'إسطبل',SOCIETE:'شركة',COURSES:'سباق',
  HIPPODROME:'ميدان',KASSAR:'قصر',SAID:'سعيد',PRIX:'جائزة',ET:'و',DU:'دو',DE:'دو',DES:'دي',BEN:'بن',ABDEL:'عبد',
  DIMANCHE:'الأحد',LUNDI:'الاثنين',MARDI:'الثلاثاء',MERCREDI:'الأربعاء',JEUDI:'الخميس',VENDREDI:'الجمعة',SAMEDI:'السبت',
  JANVIER:'جانفي',FEVRIER:'فيفري',MARS:'مارس',AVRIL:'أفريل',MAI:'ماي',JUIN:'جوان',JUILLET:'جويلية',AOUT:'أوت',
@@ -836,7 +856,7 @@ function arWord(u){
   }
   return o;
 }
-const AR_PHR={'SOCIETE DES COURSES':'شركة سباقات الخيل','SOCIETE DES COURSES HIPPIQUES':'شركة سباقات الخيل',
+const AR_PHR={'SOCIETE DES COURSES':'شركة سباق الخيل','SOCIETE DES COURSES HIPPIQUES':'شركة سباق الخيل',
  'HIPPODROME DE KASSAR-SAID':'ميدان قصر سعيد','HIPPODROME DE KASSAR SAID':'ميدان قصر سعيد','PROGRAMME OFFICIEL':'البرنامج الرسمي'};
 // Glossaire vérifiable : noms et prix écrits à la main (à corriger ici si besoin)
 const AR_NAMES_RAW={
@@ -2581,6 +2601,122 @@ pan.onclick=e=>{const n=e.target.dataset.p;if(n===undefined)return;T=n?{size:T.s
 btn.onclick=()=>{draw();pan.hidden=!pan.hidden};
 document.addEventListener('keydown',e=>{if(e.key==='Escape')pan.hidden=true});
 document.body.appendChild(pan);draw();later();
+})();
+</script>
+<script>
+(()=>{
+const $=id=>document.getElementById(id),L=(f,a)=>LANG==='ar'?a:f;
+const open_=document.createElement('button');open_.className='btn btn-gold btn-sm';
+document.querySelector('.mtoolbar').appendChild(open_);
+const label=()=>open_.textContent='📑 '+L('PDF A4 / A3','PDF بحجم A4 / A3');
+label();new MutationObserver(label).observe(document.body,{attributes:true,attributeFilter:['class']});
+const m=document.createElement('div');m.id='pdfm';m.hidden=true;document.body.appendChild(m);
+let pages=[],opt={fmt:'a4',ori:'landscape',pt:8,all:'1'},busy=false,again=false;
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const shot=el=>html2canvas(el,{scale:2,useCORS:true,allowTaint:true,backgroundColor:'#F5EDD8'});
+const size=()=>{let[w,h]=opt.fmt==='a3'?[297,420]:[210,297];return opt.ori==='landscape'?[h,w]:[w,h]};
+
+async function build(){
+  const [pw,ph]=size(),M=8,wm=pw-2*M;
+  const base=opt.ori==='landscape'?1100:1000;
+  const f=opt.pt*0.3528/(10*wm/base);
+  const doc=$('pvdoc'),keep=AI,oldDoc=doc.getAttribute('style');
+  saveFormToAC();
+  const list=opt.all==='1'?AC.map((c,i)=>i):[keep];
+  const blocks=[];let head,foot,real=base;
+  try{
+    for(const i of list){
+      AI=i;loadAC();
+      doc.style.width=doc.style.minWidth=base+'px';
+      await wait(90);
+      const els=[...doc.querySelectorAll('*')],old=els.map(e=>e.getAttribute('style'));
+      const fs=els.map(e=>parseFloat(getComputedStyle(e).fontSize));
+      els.forEach((e,k)=>{
+        e.style.setProperty('font-size',fs[k]*f+'px','important');
+        if(e.matches('.hcas,.hcas-ph')){e.style.width=e.style.height=36*f+'px'}
+      });
+      doc.querySelectorAll('.irm-marker').forEach(e=>e.style.display='none');
+      const tb=doc.querySelector('.ht');
+      const W=Math.max(base,tb?tb.scrollWidth+(base-tb.parentElement.clientWidth):0);
+      doc.style.width=doc.style.minWidth=W+'px';real=Math.max(real,W);
+      if(!head){
+        $('dprog').style.visibility='hidden';
+        const parts=[];
+        for(const e of doc.querySelectorAll(':scope>.doc-hband,:scope>.doc-datebar'))parts.push(await shot(e));
+        head=parts;
+        const sp=$('dsp');if(sp&&sp.offsetHeight)foot=await shot(sp);
+      }
+      const cb=doc.querySelector('.cb');if(cb)blocks.push(await shot(cb));
+      els.forEach((e,k)=>old[k]===null?e.removeAttribute('style'):e.setAttribute('style',old[k]));
+    }
+  }finally{
+    oldDoc===null?doc.removeAttribute('style'):doc.setAttribute('style',oldDoc);
+    AI=keep;loadAC();
+  }
+  // Mise en page : une course n'est jamais coupée
+  const CW=base*2,CH=Math.round(CW*(ph-2*M)/wm),gap=16;
+  const hOf=c=>c.height*CW/c.width;
+  const headH=head.reduce((a,c)=>a+hOf(c),0),footH=foot?hOf(foot):0;
+  const bottom=CH-footH;
+  const out=[];let cv,ctx,y,count=0;
+  const newPage=()=>{
+    cv=document.createElement('canvas');cv.width=CW;cv.height=CH;ctx=cv.getContext('2d');
+    ctx.fillStyle='#F5EDD8';ctx.fillRect(0,0,CW,CH);
+    y=0;count=0;
+    // Bande d'en-tête : première page uniquement
+    if(!out.length){head.forEach(c=>{ctx.drawImage(c,0,y,CW,hOf(c));y+=hOf(c)});y+=gap}
+    if(foot)ctx.drawImage(foot,0,bottom,CW,footH);
+    out.push(cv);
+  };
+  blocks.forEach(blk=>{
+    if(!cv||(count&&y+hOf(blk)>bottom))newPage();
+    const k=Math.min(1,(bottom-y)/hOf(blk)),h=hOf(blk)*k,w=CW*k;
+    ctx.drawImage(blk,(CW-w)/2,y,w,h);y+=h+gap;count++;
+  });
+  for(const p of out)await applyLogoCanvas(p);
+  return{out,eff:Math.round(opt.pt*base/real*10)/10};
+}
+
+async function preview(){
+  if(busy){again=true;return}
+  busy=true;const box=m.querySelector('.pages'),btn=m.querySelector('[data-a=save]');
+  btn.disabled=true;box.innerHTML='<p style="color:#fff">'+L('Préparation de l’aperçu…','جارٍ إعداد المعاينة…')+'</p>';
+  try{
+    do{again=false;
+      const r=await build();pages=r.out;
+      box.innerHTML='<p style="color:#fff">'+pages.length+' '+L('page(s)','صفحة')+(r.eff<opt.pt?' · '+L('taille réduite pour tenir en largeur : ','تم تصغير الخط ليناسب العرض: ')+r.eff+' pt':'')+'</p>'
+        +pages.map(p=>'<img src="'+p.toDataURL('image/jpeg',.85)+'">').join('');
+    }while(again);
+    btn.disabled=!pages.length;
+  }catch(e){console.error(e);box.innerHTML='<p style="color:#fff">❌ '+e.message+'</p>'}
+  busy=false;
+}
+
+function save(){
+  const{jsPDF}=window.jspdf,[pw,ph]=size();
+  const d=new jsPDF({orientation:opt.ori,unit:'mm',format:opt.fmt});
+  pages.forEach((p,i)=>{if(i)d.addPage(opt.fmt,opt.ori);d.addImage(p.toDataURL('image/jpeg',.92),'JPEG',8,8,pw-16,ph-16)});
+  const full='RACING_DATA::'+btoa(unescape(encodeURIComponent(JSON.stringify(mkPayload()))));
+  d.setPage(1);d.setProperties({subject:full,keywords:full});
+  d.setFontSize(1);d.setTextColor(255,255,255);d.text(full,1,1);
+  d.save('partants_'+opt.fmt.toUpperCase()+'.pdf');
+}
+
+open_.onclick=()=>{
+  if(!window.html2canvas||!window.jspdf){toast('⚠️ Export indisponible : connectez-vous à Internet puis rechargez');return}
+  if(!AC.length){toast(L('⚠️ Chargez d’abord un programme','⚠️ حمّل البرنامج أولا'));return}
+  const sel=(k,n,o)=>`<label>${n}<select data-k="${k}">${o.map(([v,t])=>`<option value="${v}"${opt[k]==v?' selected':''}>${t}</option>`).join('')}</select></label>`;
+  m.dir=LANG==='ar'?'rtl':'ltr';
+  m.innerHTML='<div class="bar">'+sel('fmt',L('Format','الحجم'),[['a4','A4'],['a3','A3']])
+    +sel('ori',L('Orientation','الاتجاه'),[['landscape',L('Paysage','أفقي')],['portrait',L('Portrait','عمودي')]])
+    +sel('all',L('Courses','السباقات'),[['1',L('Toutes','الكل')],['0',L('Course affichée','السباق الحالي')]])
+    +`<label>${L('Taille de police','حجم الخط')}<input type="range" data-k="pt" min="6" max="14" step="0.5" value="${opt.pt}"> <output>${opt.pt} pt</output></label>`
+    +`<button class="btn btn-gold btn-sm" data-a="save">${L('Enregistrer le PDF','حفظ PDF')}</button><button class="btn btn-out btn-sm" data-a="close">${L('Fermer','إغلاق')}</button></div><div class="pages"></div>`;
+  m.hidden=false;preview();
+};
+m.oninput=e=>{if(e.target.dataset.k==='pt')m.querySelector('output').textContent=e.target.value+' pt'};
+m.onchange=e=>{const k=e.target.dataset.k;if(k){opt[k]=k==='pt'?+e.target.value:e.target.value;preview()}};
+m.onclick=e=>{const a=e.target.dataset.a;if(a==='save')save();if(a==='close'&&!busy)m.hidden=true};
 })();
 </script>
 </body>
